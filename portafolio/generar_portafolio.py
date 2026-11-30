@@ -49,7 +49,7 @@ body { font-family: "Archivo", sans-serif; color: var(--carbon); font-size: 9.4p
 h1 { font-weight: 200; font-size: 54pt; line-height: .98; letter-spacing: -.03em; }
 h2 { font-weight: 200; font-size: 34pt; line-height: 1.02; letter-spacing: -.02em; }
 .lead { font-weight: 300; font-size: 12pt; line-height: 1.45; }
-.img { background-size: cover; background-position: center; }
+.img { object-fit: cover; display: block; }
 .ficha .f { display: grid; grid-template-columns: 30mm 1fr; padding: 2.4mm 0; border-bottom: .2mm solid var(--linea); }
 .ficha .f .mono { color: var(--travertino); padding-top: .7mm; }
 """
@@ -62,7 +62,7 @@ def pagina_portada(d) -> str:
              "encuadre_portada": d["portada"].get("encuadre", "center")}
     return f"""
 <section class="page oscura">
-  <div class="img" style="position:absolute; right:0; top:0; bottom:0; width:118mm; background-position:{p.get('encuadre_portada', 'center')}; background-image:url('proyectos/{p['id']}/{p['portada']}')"></div>
+  <img class="img" style="position:absolute; right:0; top:0; height:100%; width:118mm; object-position:{p.get('encuadre_portada', 'center')}" src="proyectos/{p['id']}/{p['portada']}">
   <div style="position:absolute; left:18mm; top:16mm; bottom:16mm; width:150mm; display:flex; flex-direction:column; justify-content:space-between">
     <img src="../marca/logo/portico_logo_horizontal_hueso.svg" style="height:11mm; align-self:flex-start">
     <div>
@@ -132,7 +132,7 @@ def pagina_simple(p, n: int) -> str:
     carpeta = f"proyectos/{p['id']}"
     return f"""
 <section class="page">
-  <div class="img" style="position:absolute; left:0; top:0; bottom:0; width:190mm; background-position:{p.get('encuadre_portada', 'center')}; background-image:url('{carpeta}/{p['portada']}')"></div>
+  <img class="img" style="position:absolute; left:0; top:0; height:100%; width:190mm; object-position:{p.get('encuadre_portada', 'center')}" src="{carpeta}/{p['portada']}">
   <div style="position:absolute; left:202mm; right:14mm; top:16mm; bottom:14mm; display:flex; flex-direction:column; justify-content:space-between">
     <span class="mono trav">Proyecto {n:02d}</span>
     <div>
@@ -155,7 +155,7 @@ def paginas_proyecto(p, n: int) -> str:
     ficha = "".join(f'<div class="f"><span class="mono">{e(a)}</span><span>{e(b)}</span></div>' for a, b in filas)
     a = f"""
 <section class="page">
-  <div class="img" style="position:absolute; left:0; top:0; bottom:0; width:118mm; background-position:{p.get('encuadre_portada', 'center')}; background-image:url('{carpeta}/{p['portada']}')"></div>
+  <img class="img" style="position:absolute; left:0; top:0; height:100%; width:118mm; object-position:{p.get('encuadre_portada', 'center')}" src="{carpeta}/{p['portada']}">
   <span class="mono" style="position:absolute; left:8mm; bottom:8mm; color:#fff">{pie(p['medio'])}</span>
   <div style="position:absolute; left:136mm; right:18mm; top:18mm; bottom:16mm; display:flex; flex-direction:column; justify-content:space-between">
     <div style="display:flex; justify-content:space-between"><span class="mono trav">Proyecto {n:02d}</span><span class="mono gris">Pórtico</span></div>
@@ -172,7 +172,7 @@ def paginas_proyecto(p, n: int) -> str:
     for i in range(0, len(gal), 3):
         grupo = gal[i:i + 3]
         celdas = "".join(
-            f'<div class="img" style="background-image:url(\'{carpeta}/{g}\')"></div>' for g in grupo)
+            f'<img class="img" style="width:100%; height:100%" src="{carpeta}/{g}">' for g in grupo)
         if len(grupo) < 3 and p.get("concepto"):  # completa la fila con la idea del proyecto
             celdas += (f'<div style="display:flex; flex-direction:column; justify-content:flex-end; padding:0 2mm">'
                        f'<span class="mono trav">Concepto</span>'
@@ -188,7 +188,7 @@ def paginas_proyecto(p, n: int) -> str:
     for j, img in enumerate(p.get("plena", []), 1):
         paginas.append(f"""
 <section class="page">
-  <div class="img" style="position:absolute; left:0; right:0; top:0; bottom:20mm; background-image:url('{carpeta}/{img}')"></div>
+  <img class="img" style="position:absolute; left:0; top:0; width:100%; height:calc(100% - 20mm)" src="{carpeta}/{img}">
   <div class="pie" style="bottom:7.5mm"><span class="mono gris">{e(p.get('titulo', p['obra']))} — {e(p['autor'])} — {'Fotograma de video' if p['medio'] == 'video' else 'Fotografía'}: Pórtico</span>
   <span class="mono gris">{n:02d}.{len(gal) // 3 + j + (1 if len(gal) % 3 else 0)}</span></div>
 </section>""")
@@ -243,6 +243,10 @@ def main():
                 carpeta, nombre = ruta.rsplit("/", 1)
                 candidato = AQUI / carpeta / "alta" / nombre
                 return f"url('{carpeta}/alta/{nombre}')" if candidato.exists() else m.group(0)
+            def alta_src(m):
+                carpeta, nombre = m.group(1).rsplit("/", 1)
+                return f'src="{carpeta}/alta/{nombre}"' if (AQUI / carpeta / "alta" / nombre).exists() else m.group(0)
+            html_v = re.sub(r'src="(proyectos/[^"]+)"', alta_src, html_v)
             html_v = re.sub(r"url\('(proyectos/[^']+)'\)", alta, html_v)
             html_v = re.sub(r"url\(\\'(proyectos/[^']+?)\\'\)", lambda m: alta(m).replace("'", "\\'"), html_v)
         salida_html = AQUI / ("portafolio.html" if version == "pantalla" else "portafolio_impresion.html")

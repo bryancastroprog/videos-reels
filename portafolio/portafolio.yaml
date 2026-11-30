@@ -110,6 +110,22 @@ proyectos:
     galeria: []
     plena: [anillo-luz.jpg, hilos.jpg, hilos-diagonal.jpg, jardinera.jpg]
 
+  - id: dh-due
+    grupo: design-house
+    titulo: "Due Studio"
+    indice: "Design House Guatemala"
+    obra: "Pendiente"
+    autor: "Due Studio"
+    tipo: "Interiorismo — Exposición"
+    ubicacion: "Design House Guatemala"
+    anio: 2026
+    servicio: "Fotografía"
+    medio: foto
+    formato: simple
+    descripcion: >-
+      Mostrador de madera con un árbol integrado sobre una base de piedra iluminada; repisas con piezas de cerámica y madera.
+    portada: mostrador-piedra.jpg
+
   - id: dh-equilatero
     grupo: design-house
     titulo: "Equilátero Arquitectura"
@@ -125,6 +141,22 @@ proyectos:
     descripcion: >-
       Plafón curvo con un aro de luz roja sobre cortinas oscuras; un vano circular encendido marca el muro.
     portada: aro-rojo.jpg
+
+  - id: dh-g-canton
+    grupo: design-house
+    titulo: "G Cantón"
+    indice: "Design House Guatemala"
+    obra: "Pendiente"
+    autor: "G Cantón"
+    tipo: "Obra artística — Exposición"
+    ubicacion: "Design House Guatemala"
+    anio: 2026
+    servicio: "Fotografía"
+    medio: foto
+    formato: simple
+    descripcion: >-
+      Obras circulares en tonos óxido sobre un muro azul profundo.
+    portada: pinturas-circulares.jpg
 
   - id: dh-meraki
     grupo: design-house
@@ -161,6 +193,22 @@ proyectos:
     galeria: []
     plena: [ventanal-escultura.jpg]
 
+  - id: dh-tejido-urbano
+    grupo: design-house
+    titulo: "Tejido Urbano"
+    indice: "Design House Guatemala"
+    obra: "Pendiente"
+    autor: "Tejido Urbano"
+    tipo: "Interiorismo — Exposición"
+    ubicacion: "Design House Guatemala"
+    anio: 2026
+    servicio: "Fotografía"
+    medio: foto
+    formato: simple
+    descripcion: >-
+      Cava de vinos bajo un plafón de formas orgánicas iluminado en cálido.
+    portada: cava.jpg
+
   - id: dh-tzol
     grupo: design-house
     titulo: "Tzol Arquitectura"
@@ -177,51 +225,3 @@ proyectos:
     portada: esfera.jpg
     galeria: []
     plena: [cortinas.jpg]
-
-  - id: dh-pendiente-2
-    grupo: design-house
-    titulo: "Estudio por confirmar"
-    indice: "Design House Guatemala"
-    obra: "Pendiente"
-    autor: "Pendiente"
-    tipo: "Interiorismo — Exposición"
-    ubicacion: "Design House Guatemala"
-    anio: 2026
-    servicio: "Fotografía"
-    medio: foto
-    formato: simple
-    descripcion: >-
-      Mostrador de madera con un árbol integrado sobre una base de piedra iluminada; repisas con piezas de cerámica y madera.
-    portada: mostrador-piedra.jpg
-
-  - id: dh-pendiente-3
-    grupo: design-house
-    titulo: "Estudio por confirmar"
-    indice: "Design House Guatemala"
-    obra: "Pendiente"
-    autor: "Pendiente"
-    tipo: "Interiorismo — Exposición"
-    ubicacion: "Design House Guatemala"
-    anio: 2026
-    servicio: "Fotografía"
-    medio: foto
-    formato: simple
-    descripcion: >-
-      Obras circulares en tonos óxido sobre un muro azul profundo.
-    portada: pinturas-circulares.jpg
-
-  - id: dh-pendiente-4
-    grupo: design-house
-    titulo: "Estudio por confirmar"
-    indice: "Design House Guatemala"
-    obra: "Pendiente"
-    autor: "Pendiente"
-    tipo: "Interiorismo — Exposición"
-    ubicacion: "Design House Guatemala"
-    anio: 2026
-    servicio: "Fotografía"
-    medio: foto
-    formato: simple
-    descripcion: >-
-      Cava de vinos bajo un plafón de formas orgánicas iluminado en cálido.
-    portada: cava.jpg

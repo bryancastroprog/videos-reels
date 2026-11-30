@@ -18,12 +18,12 @@ body { font-family: "Archivo", sans-serif; color: var(--carbon); font-size: 9.4p
 h1 { font-weight: 200; font-size: 54pt; line-height: .98; letter-spacing: -.03em; }
 h2 { font-weight: 200; font-size: 34pt; line-height: 1.02; letter-spacing: -.02em; }
 .lead { font-weight: 300; font-size: 12pt; line-height: 1.45; }
-.img { background-size: cover; background-position: center; }
+.img { object-fit: cover; display: block; }
 .ficha .f { display: grid; grid-template-columns: 30mm 1fr; padding: 2.4mm 0; border-bottom: .2mm solid var(--linea); }
 .ficha .f .mono { color: var(--travertino); padding-top: .7mm; }
  svg { width:100%; height:100%; display:block; }</style></head><body>
 <section class="page oscura">
-  <div class="img" style="position:absolute; right:0; top:0; bottom:0; width:118mm; background-position:52% 50%; background-image:url('proyectos/navante/mueble-amarillo.jpg')"></div>
+  <img class="img" style="position:absolute; right:0; top:0; height:100%; width:118mm; object-position:52% 50%" src="proyectos/navante/mueble-amarillo.jpg">
   <div style="position:absolute; left:18mm; top:16mm; bottom:16mm; width:150mm; display:flex; flex-direction:column; justify-content:space-between">
     <img src="../marca/logo/portico_logo_horizontal_hueso.svg" style="height:11mm; align-self:flex-start">
     <div>
@@ -44,12 +44,12 @@ h2 { font-weight: 200; font-size: 34pt; line-height: 1.02; letter-spacing: -.02e
       <span class="mono gris">Servicios</span>
       <div style="border-top:.3mm solid var(--carbon); margin-top:2mm"><div style="padding:3mm 0; border-bottom:.2mm solid var(--linea)"><span class="mono trav">01</span><div style="font-size:14pt; font-weight:300; margin:1mm 0">Obra terminada</div><div style="font-size:9pt">Fotografía y reels en una misma sesión, para portafolio, redes, publicaciones y concursos.</div></div><div style="padding:3mm 0; border-bottom:.2mm solid var(--linea)"><span class="mono trav">02</span><div style="font-size:14pt; font-weight:300; margin:1mm 0">Documentación de obra</div><div style="font-size:9pt">Registro mensual del avance en foto y reel, desde puntos fijos.</div></div><div style="padding:3mm 0; border-bottom:.2mm solid var(--linea)"><span class="mono trav">03</span><div style="font-size:14pt; font-weight:300; margin:1mm 0">Listados inmobiliarios</div><div style="font-size:9pt">Fotos y reels para corredores, listos para publicar en 48 horas.</div></div></div>
       <span class="mono gris" style="display:block; margin-top:9mm">Proyectos</span>
-      <div style="border-top:.3mm solid var(--carbon); margin-top:2mm"><div style="display:flex; justify-content:space-between; padding:2.2mm 0; border-bottom:.2mm solid var(--linea)"><span><span class="mono trav" style="margin-right:4mm">01</span>Navante</span><span class="mono gris">Build &amp; Create Studio — 2026</span></div><div style="display:flex; justify-content:space-between; padding:2.2mm 0; border-bottom:.2mm solid var(--linea)"><span><span class="mono trav" style="margin-right:4mm">02</span>Kishi Books</span><span class="mono gris">Build &amp; Create Studio — 2026</span></div><div style="display:flex; justify-content:space-between; padding:2.2mm 0; border-bottom:.2mm solid var(--linea)"><span><span class="mono trav" style="margin-right:4mm">03</span>Fragmento</span><span class="mono gris">Fragmento Arquitectura — 2026</span></div><div style="display:flex; justify-content:space-between; padding:2.2mm 0; border-bottom:.2mm solid var(--linea)"><span><span class="mono trav" style="margin-right:4mm">04</span>Aura Studio</span><span class="mono gris">Design House Guatemala — 2026</span></div><div style="display:flex; justify-content:space-between; padding:2.2mm 0; border-bottom:.2mm solid var(--linea)"><span><span class="mono trav" style="margin-right:4mm">05</span>Equilátero Arquitectura</span><span class="mono gris">Design House Guatemala — 2026</span></div><div style="display:flex; justify-content:space-between; padding:2.2mm 0; border-bottom:.2mm solid var(--linea)"><span><span class="mono trav" style="margin-right:4mm">06</span>Meraki</span><span class="mono gris">Design House Guatemala — 2026</span></div><div style="display:flex; justify-content:space-between; padding:2.2mm 0; border-bottom:.2mm solid var(--linea)"><span><span class="mono trav" style="margin-right:4mm">07</span>PAR Studio</span><span class="mono gris">Design House Guatemala — 2026</span></div><div style="display:flex; justify-content:space-between; padding:2.2mm 0; border-bottom:.2mm solid var(--linea)"><span><span class="mono trav" style="margin-right:4mm">08</span>Tzol Arquitectura</span><span class="mono gris">Design House Guatemala — 2026</span></div><div style="display:flex; justify-content:space-between; padding:2.2mm 0; border-bottom:.2mm solid var(--linea)"><span><span class="mono trav" style="margin-right:4mm">09</span>Estudio por confirmar</span><span class="mono gris">Design House Guatemala — 2026</span></div><div style="display:flex; justify-content:space-between; padding:2.2mm 0; border-bottom:.2mm solid var(--linea)"><span><span class="mono trav" style="margin-right:4mm">10</span>Estudio por confirmar</span><span class="mono gris">Design House Guatemala — 2026</span></div><div style="display:flex; justify-content:space-between; padding:2.2mm 0; border-bottom:.2mm solid var(--linea)"><span><span class="mono trav" style="margin-right:4mm">11</span>Estudio por confirmar</span><span class="mono gris">Design House Guatemala — 2026</span></div></div>
+      <div style="border-top:.3mm solid var(--carbon); margin-top:2mm"><div style="display:flex; justify-content:space-between; padding:2.2mm 0; border-bottom:.2mm solid var(--linea)"><span><span class="mono trav" style="margin-right:4mm">01</span>Navante</span><span class="mono gris">Build &amp; Create Studio — 2026</span></div><div style="display:flex; justify-content:space-between; padding:2.2mm 0; border-bottom:.2mm solid var(--linea)"><span><span class="mono trav" style="margin-right:4mm">02</span>Kishi Books</span><span class="mono gris">Build &amp; Create Studio — 2026</span></div><div style="display:flex; justify-content:space-between; padding:2.2mm 0; border-bottom:.2mm solid var(--linea)"><span><span class="mono trav" style="margin-right:4mm">03</span>Fragmento</span><span class="mono gris">Fragmento Arquitectura — 2026</span></div><div style="display:flex; justify-content:space-between; padding:2.2mm 0; border-bottom:.2mm solid var(--linea)"><span><span class="mono trav" style="margin-right:4mm">04</span>Aura Studio</span><span class="mono gris">Design House Guatemala — 2026</span></div><div style="display:flex; justify-content:space-between; padding:2.2mm 0; border-bottom:.2mm solid var(--linea)"><span><span class="mono trav" style="margin-right:4mm">05</span>Due Studio</span><span class="mono gris">Design House Guatemala — 2026</span></div><div style="display:flex; justify-content:space-between; padding:2.2mm 0; border-bottom:.2mm solid var(--linea)"><span><span class="mono trav" style="margin-right:4mm">06</span>Equilátero Arquitectura</span><span class="mono gris">Design House Guatemala — 2026</span></div><div style="display:flex; justify-content:space-between; padding:2.2mm 0; border-bottom:.2mm solid var(--linea)"><span><span class="mono trav" style="margin-right:4mm">07</span>G Cantón</span><span class="mono gris">Design House Guatemala — 2026</span></div><div style="display:flex; justify-content:space-between; padding:2.2mm 0; border-bottom:.2mm solid var(--linea)"><span><span class="mono trav" style="margin-right:4mm">08</span>Meraki</span><span class="mono gris">Design House Guatemala — 2026</span></div><div style="display:flex; justify-content:space-between; padding:2.2mm 0; border-bottom:.2mm solid var(--linea)"><span><span class="mono trav" style="margin-right:4mm">09</span>PAR Studio</span><span class="mono gris">Design House Guatemala — 2026</span></div><div style="display:flex; justify-content:space-between; padding:2.2mm 0; border-bottom:.2mm solid var(--linea)"><span><span class="mono trav" style="margin-right:4mm">10</span>Tejido Urbano</span><span class="mono gris">Design House Guatemala — 2026</span></div><div style="display:flex; justify-content:space-between; padding:2.2mm 0; border-bottom:.2mm solid var(--linea)"><span><span class="mono trav" style="margin-right:4mm">11</span>Tzol Arquitectura</span><span class="mono gris">Design House Guatemala — 2026</span></div></div>
     </div>
   </div>
 </section>
 <section class="page">
-  <div class="img" style="position:absolute; left:0; top:0; bottom:0; width:118mm; background-position:40% 50%; background-image:url('proyectos/navante/open-office.jpg')"></div>
+  <img class="img" style="position:absolute; left:0; top:0; height:100%; width:118mm; object-position:40% 50%" src="proyectos/navante/open-office.jpg">
   <span class="mono" style="position:absolute; left:8mm; bottom:8mm; color:#fff">Fotografía</span>
   <div style="position:absolute; left:136mm; right:18mm; top:18mm; bottom:16mm; display:flex; flex-direction:column; justify-content:space-between">
     <div style="display:flex; justify-content:space-between"><span class="mono trav">Proyecto 01</span><span class="mono gris">Pórtico</span></div>
@@ -62,27 +62,27 @@ h2 { font-weight: 200; font-size: 34pt; line-height: 1.02; letter-spacing: -.02e
   </div>
 </section>
 <section class="page">
-  <div class="img" style="position:absolute; left:0; right:0; top:0; bottom:20mm; background-image:url('proyectos/navante/mueble-amarillo.jpg')"></div>
+  <img class="img" style="position:absolute; left:0; top:0; width:100%; height:calc(100% - 20mm)" src="proyectos/navante/mueble-amarillo.jpg">
   <div class="pie" style="bottom:7.5mm"><span class="mono gris">Navante — Build &amp; Create Studio — Fotografía: Pórtico</span>
   <span class="mono gris">01.1</span></div>
 </section>
 <section class="page">
-  <div class="img" style="position:absolute; left:0; right:0; top:0; bottom:20mm; background-image:url('proyectos/navante/open-office.jpg')"></div>
+  <img class="img" style="position:absolute; left:0; top:0; width:100%; height:calc(100% - 20mm)" src="proyectos/navante/open-office.jpg">
   <div class="pie" style="bottom:7.5mm"><span class="mono gris">Navante — Build &amp; Create Studio — Fotografía: Pórtico</span>
   <span class="mono gris">01.2</span></div>
 </section>
 <section class="page">
-  <div class="img" style="position:absolute; left:0; right:0; top:0; bottom:20mm; background-image:url('proyectos/navante/mueble-turquesa.jpg')"></div>
+  <img class="img" style="position:absolute; left:0; top:0; width:100%; height:calc(100% - 20mm)" src="proyectos/navante/mueble-turquesa.jpg">
   <div class="pie" style="bottom:7.5mm"><span class="mono gris">Navante — Build &amp; Create Studio — Fotografía: Pórtico</span>
   <span class="mono gris">01.3</span></div>
 </section>
 <section class="page">
-  <div class="img" style="position:absolute; left:0; right:0; top:0; bottom:20mm; background-image:url('proyectos/navante/lampara-camara.jpg')"></div>
+  <img class="img" style="position:absolute; left:0; top:0; width:100%; height:calc(100% - 20mm)" src="proyectos/navante/lampara-camara.jpg">
   <div class="pie" style="bottom:7.5mm"><span class="mono gris">Navante — Build &amp; Create Studio — Fotografía: Pórtico</span>
   <span class="mono gris">01.4</span></div>
 </section>
 <section class="page">
-  <div class="img" style="position:absolute; left:0; top:0; bottom:0; width:118mm; background-position:27% 50%; background-image:url('proyectos/kishi-chiquimula/fachada.jpg')"></div>
+  <img class="img" style="position:absolute; left:0; top:0; height:100%; width:118mm; object-position:27% 50%" src="proyectos/kishi-chiquimula/fachada.jpg">
   <span class="mono" style="position:absolute; left:8mm; bottom:8mm; color:#fff">Fotografía</span>
   <div style="position:absolute; left:136mm; right:18mm; top:18mm; bottom:16mm; display:flex; flex-direction:column; justify-content:space-between">
     <div style="display:flex; justify-content:space-between"><span class="mono trav">Proyecto 02</span><span class="mono gris">Pórtico</span></div>
@@ -95,22 +95,22 @@ h2 { font-weight: 200; font-size: 34pt; line-height: 1.02; letter-spacing: -.02e
   </div>
 </section>
 <section class="page">
-  <div class="img" style="position:absolute; left:0; right:0; top:0; bottom:20mm; background-image:url('proyectos/kishi-chiquimula/esquina-curva.jpg')"></div>
+  <img class="img" style="position:absolute; left:0; top:0; width:100%; height:calc(100% - 20mm)" src="proyectos/kishi-chiquimula/esquina-curva.jpg">
   <div class="pie" style="bottom:7.5mm"><span class="mono gris">Kishi Books — Build &amp; Create Studio — Fotografía: Pórtico</span>
   <span class="mono gris">02.1</span></div>
 </section>
 <section class="page">
-  <div class="img" style="position:absolute; left:0; right:0; top:0; bottom:20mm; background-image:url('proyectos/kishi-chiquimula/estanteria-planta.jpg')"></div>
+  <img class="img" style="position:absolute; left:0; top:0; width:100%; height:calc(100% - 20mm)" src="proyectos/kishi-chiquimula/estanteria-planta.jpg">
   <div class="pie" style="bottom:7.5mm"><span class="mono gris">Kishi Books — Build &amp; Create Studio — Fotografía: Pórtico</span>
   <span class="mono gris">02.2</span></div>
 </section>
 <section class="page">
-  <div class="img" style="position:absolute; left:0; right:0; top:0; bottom:20mm; background-image:url('proyectos/kishi-chiquimula/recorrido.jpg')"></div>
+  <img class="img" style="position:absolute; left:0; top:0; width:100%; height:calc(100% - 20mm)" src="proyectos/kishi-chiquimula/recorrido.jpg">
   <div class="pie" style="bottom:7.5mm"><span class="mono gris">Kishi Books — Build &amp; Create Studio — Fotografía: Pórtico</span>
   <span class="mono gris">02.3</span></div>
 </section>
 <section class="page">
-  <div class="img" style="position:absolute; left:0; top:0; bottom:0; width:118mm; background-position:center; background-image:url('proyectos/fragmento/5.jpg')"></div>
+  <img class="img" style="position:absolute; left:0; top:0; height:100%; width:118mm; object-position:center" src="proyectos/fragmento/5.jpg">
   <span class="mono" style="position:absolute; left:8mm; bottom:8mm; color:#fff">Fotograma de video</span>
   <div style="position:absolute; left:136mm; right:18mm; top:18mm; bottom:16mm; display:flex; flex-direction:column; justify-content:space-between">
     <div style="display:flex; justify-content:space-between"><span class="mono trav">Proyecto 03</span><span class="mono gris">Pórtico</span></div>
@@ -123,12 +123,12 @@ h2 { font-weight: 200; font-size: 34pt; line-height: 1.02; letter-spacing: -.02e
   </div>
 </section>
 <section class="page" style="padding:18mm 18mm 20mm">
-  <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:5mm; height:160mm"><div class="img" style="background-image:url('proyectos/fragmento/16.jpg')"></div><div class="img" style="background-image:url('proyectos/fragmento/19.jpg')"></div><div class="img" style="background-image:url('proyectos/fragmento/23.jpg')"></div></div>
+  <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:5mm; height:160mm"><img class="img" style="width:100%; height:100%" src="proyectos/fragmento/16.jpg"><img class="img" style="width:100%; height:100%" src="proyectos/fragmento/19.jpg"><img class="img" style="width:100%; height:100%" src="proyectos/fragmento/23.jpg"></div>
   <div class="pie"><span class="mono gris">Fragmento — Fragmento Arquitectura — Fotogramas de video: Pórtico</span>
   <span class="mono gris">03.1</span></div>
 </section>
 <section class="page" style="padding:18mm 18mm 20mm">
-  <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:5mm; height:160mm"><div class="img" style="background-image:url('proyectos/fragmento/1_5.jpg')"></div><div class="img" style="background-image:url('proyectos/fragmento/10_5.jpg')"></div><div class="img" style="background-image:url('proyectos/fragmento/13.jpg')"></div></div>
+  <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:5mm; height:160mm"><img class="img" style="width:100%; height:100%" src="proyectos/fragmento/1_5.jpg"><img class="img" style="width:100%; height:100%" src="proyectos/fragmento/10_5.jpg"><img class="img" style="width:100%; height:100%" src="proyectos/fragmento/13.jpg"></div>
   <div class="pie"><span class="mono gris">Fragmento — Fragmento Arquitectura — Fotogramas de video: Pórtico</span>
   <span class="mono gris">03.2</span></div>
 </section>
@@ -143,7 +143,7 @@ h2 { font-weight: 200; font-size: 34pt; line-height: 1.02; letter-spacing: -.02e
   </div>
 </section>
 <section class="page">
-  <div class="img" style="position:absolute; left:0; top:0; bottom:0; width:118mm; background-position:center; background-image:url('proyectos/dh-aura/mostrador.jpg')"></div>
+  <img class="img" style="position:absolute; left:0; top:0; height:100%; width:118mm; object-position:center" src="proyectos/dh-aura/mostrador.jpg">
   <span class="mono" style="position:absolute; left:8mm; bottom:8mm; color:#fff">Fotografía</span>
   <div style="position:absolute; left:136mm; right:18mm; top:18mm; bottom:16mm; display:flex; flex-direction:column; justify-content:space-between">
     <div style="display:flex; justify-content:space-between"><span class="mono trav">Proyecto 04</span><span class="mono gris">Pórtico</span></div>
@@ -156,29 +156,40 @@ h2 { font-weight: 200; font-size: 34pt; line-height: 1.02; letter-spacing: -.02e
   </div>
 </section>
 <section class="page">
-  <div class="img" style="position:absolute; left:0; right:0; top:0; bottom:20mm; background-image:url('proyectos/dh-aura/anillo-luz.jpg')"></div>
+  <img class="img" style="position:absolute; left:0; top:0; width:100%; height:calc(100% - 20mm)" src="proyectos/dh-aura/anillo-luz.jpg">
   <div class="pie" style="bottom:7.5mm"><span class="mono gris">Aura Studio — Aura Studio — Fotografía: Pórtico</span>
   <span class="mono gris">04.1</span></div>
 </section>
 <section class="page">
-  <div class="img" style="position:absolute; left:0; right:0; top:0; bottom:20mm; background-image:url('proyectos/dh-aura/hilos.jpg')"></div>
+  <img class="img" style="position:absolute; left:0; top:0; width:100%; height:calc(100% - 20mm)" src="proyectos/dh-aura/hilos.jpg">
   <div class="pie" style="bottom:7.5mm"><span class="mono gris">Aura Studio — Aura Studio — Fotografía: Pórtico</span>
   <span class="mono gris">04.2</span></div>
 </section>
 <section class="page">
-  <div class="img" style="position:absolute; left:0; right:0; top:0; bottom:20mm; background-image:url('proyectos/dh-aura/hilos-diagonal.jpg')"></div>
+  <img class="img" style="position:absolute; left:0; top:0; width:100%; height:calc(100% - 20mm)" src="proyectos/dh-aura/hilos-diagonal.jpg">
   <div class="pie" style="bottom:7.5mm"><span class="mono gris">Aura Studio — Aura Studio — Fotografía: Pórtico</span>
   <span class="mono gris">04.3</span></div>
 </section>
 <section class="page">
-  <div class="img" style="position:absolute; left:0; right:0; top:0; bottom:20mm; background-image:url('proyectos/dh-aura/jardinera.jpg')"></div>
+  <img class="img" style="position:absolute; left:0; top:0; width:100%; height:calc(100% - 20mm)" src="proyectos/dh-aura/jardinera.jpg">
   <div class="pie" style="bottom:7.5mm"><span class="mono gris">Aura Studio — Aura Studio — Fotografía: Pórtico</span>
   <span class="mono gris">04.4</span></div>
 </section>
 <section class="page">
-  <div class="img" style="position:absolute; left:0; top:0; bottom:0; width:190mm; background-position:center; background-image:url('proyectos/dh-equilatero/aro-rojo.jpg')"></div>
+  <img class="img" style="position:absolute; left:0; top:0; height:100%; width:190mm; object-position:center" src="proyectos/dh-due/mostrador-piedra.jpg">
   <div style="position:absolute; left:202mm; right:14mm; top:16mm; bottom:14mm; display:flex; flex-direction:column; justify-content:space-between">
     <span class="mono trav">Proyecto 05</span>
+    <div>
+      <h2 style="font-size:28pt">Due Studio</h2>
+      <p style="font-size:9pt; margin:3mm 0 5mm">Mostrador de madera con un árbol integrado sobre una base de piedra iluminada; repisas con piezas de cerámica y madera.</p>
+      <div class="ficha" style="border-top:.3mm solid var(--carbon); font-size:8pt"><div class="f"><span class="mono">Obra</span><span>Pendiente</span></div><div class="f"><span class="mono">Autor</span><span>Due Studio</span></div><div class="f"><span class="mono">Tipo</span><span>Interiorismo — Exposición</span></div><div class="f"><span class="mono">Ubicación</span><span>Design House Guatemala</span></div><div class="f"><span class="mono">Año</span><span>2026</span></div><div class="f"><span class="mono">Servicio</span><span>Fotografía</span></div><div class="f"><span class="mono">Imagen</span><span>Fotografía: Pórtico</span></div></div>
+    </div>
+  </div>
+</section>
+<section class="page">
+  <img class="img" style="position:absolute; left:0; top:0; height:100%; width:190mm; object-position:center" src="proyectos/dh-equilatero/aro-rojo.jpg">
+  <div style="position:absolute; left:202mm; right:14mm; top:16mm; bottom:14mm; display:flex; flex-direction:column; justify-content:space-between">
+    <span class="mono trav">Proyecto 06</span>
     <div>
       <h2 style="font-size:28pt">Equilátero Arquitectura</h2>
       <p style="font-size:9pt; margin:3mm 0 5mm">Plafón curvo con un aro de luz roja sobre cortinas oscuras; un vano circular encendido marca el muro.</p>
@@ -187,9 +198,20 @@ h2 { font-weight: 200; font-size: 34pt; line-height: 1.02; letter-spacing: -.02e
   </div>
 </section>
 <section class="page">
-  <div class="img" style="position:absolute; left:0; top:0; bottom:0; width:190mm; background-position:center; background-image:url('proyectos/dh-meraki/sala.jpg')"></div>
+  <img class="img" style="position:absolute; left:0; top:0; height:100%; width:190mm; object-position:center" src="proyectos/dh-g-canton/pinturas-circulares.jpg">
   <div style="position:absolute; left:202mm; right:14mm; top:16mm; bottom:14mm; display:flex; flex-direction:column; justify-content:space-between">
-    <span class="mono trav">Proyecto 06</span>
+    <span class="mono trav">Proyecto 07</span>
+    <div>
+      <h2 style="font-size:28pt">G Cantón</h2>
+      <p style="font-size:9pt; margin:3mm 0 5mm">Obras circulares en tonos óxido sobre un muro azul profundo.</p>
+      <div class="ficha" style="border-top:.3mm solid var(--carbon); font-size:8pt"><div class="f"><span class="mono">Obra</span><span>Pendiente</span></div><div class="f"><span class="mono">Autor</span><span>G Cantón</span></div><div class="f"><span class="mono">Tipo</span><span>Obra artística — Exposición</span></div><div class="f"><span class="mono">Ubicación</span><span>Design House Guatemala</span></div><div class="f"><span class="mono">Año</span><span>2026</span></div><div class="f"><span class="mono">Servicio</span><span>Fotografía</span></div><div class="f"><span class="mono">Imagen</span><span>Fotografía: Pórtico</span></div></div>
+    </div>
+  </div>
+</section>
+<section class="page">
+  <img class="img" style="position:absolute; left:0; top:0; height:100%; width:190mm; object-position:center" src="proyectos/dh-meraki/sala.jpg">
+  <div style="position:absolute; left:202mm; right:14mm; top:16mm; bottom:14mm; display:flex; flex-direction:column; justify-content:space-between">
+    <span class="mono trav">Proyecto 08</span>
     <div>
       <h2 style="font-size:28pt">Meraki</h2>
       <p style="font-size:9pt; margin:3mm 0 5mm">Sala de madera y cerámica verde con repisas iluminadas y sofá modular en verde menta.</p>
@@ -198,10 +220,10 @@ h2 { font-weight: 200; font-size: 34pt; line-height: 1.02; letter-spacing: -.02e
   </div>
 </section>
 <section class="page">
-  <div class="img" style="position:absolute; left:0; top:0; bottom:0; width:118mm; background-position:center; background-image:url('proyectos/dh-par/fachada-lunas.jpg')"></div>
+  <img class="img" style="position:absolute; left:0; top:0; height:100%; width:118mm; object-position:center" src="proyectos/dh-par/fachada-lunas.jpg">
   <span class="mono" style="position:absolute; left:8mm; bottom:8mm; color:#fff">Fotografía</span>
   <div style="position:absolute; left:136mm; right:18mm; top:18mm; bottom:16mm; display:flex; flex-direction:column; justify-content:space-between">
-    <div style="display:flex; justify-content:space-between"><span class="mono trav">Proyecto 07</span><span class="mono gris">Pórtico</span></div>
+    <div style="display:flex; justify-content:space-between"><span class="mono trav">Proyecto 09</span><span class="mono gris">Pórtico</span></div>
     <div>
       <h1 style="font-size:58pt">PAR Studio</h1>
       <div style="font-size:16pt; font-weight:300; margin:3mm 0 7mm">PAR Studio · Paisajismo: Paisajismo Nativo</div>
@@ -211,15 +233,26 @@ h2 { font-weight: 200; font-size: 34pt; line-height: 1.02; letter-spacing: -.02e
   </div>
 </section>
 <section class="page">
-  <div class="img" style="position:absolute; left:0; right:0; top:0; bottom:20mm; background-image:url('proyectos/dh-par/ventanal-escultura.jpg')"></div>
+  <img class="img" style="position:absolute; left:0; top:0; width:100%; height:calc(100% - 20mm)" src="proyectos/dh-par/ventanal-escultura.jpg">
   <div class="pie" style="bottom:7.5mm"><span class="mono gris">PAR Studio — PAR Studio · Paisajismo: Paisajismo Nativo — Fotografía: Pórtico</span>
-  <span class="mono gris">07.1</span></div>
+  <span class="mono gris">09.1</span></div>
 </section>
 <section class="page">
-  <div class="img" style="position:absolute; left:0; top:0; bottom:0; width:118mm; background-position:center; background-image:url('proyectos/dh-tzol/esfera.jpg')"></div>
+  <img class="img" style="position:absolute; left:0; top:0; height:100%; width:190mm; object-position:center" src="proyectos/dh-tejido-urbano/cava.jpg">
+  <div style="position:absolute; left:202mm; right:14mm; top:16mm; bottom:14mm; display:flex; flex-direction:column; justify-content:space-between">
+    <span class="mono trav">Proyecto 10</span>
+    <div>
+      <h2 style="font-size:28pt">Tejido Urbano</h2>
+      <p style="font-size:9pt; margin:3mm 0 5mm">Cava de vinos bajo un plafón de formas orgánicas iluminado en cálido.</p>
+      <div class="ficha" style="border-top:.3mm solid var(--carbon); font-size:8pt"><div class="f"><span class="mono">Obra</span><span>Pendiente</span></div><div class="f"><span class="mono">Autor</span><span>Tejido Urbano</span></div><div class="f"><span class="mono">Tipo</span><span>Interiorismo — Exposición</span></div><div class="f"><span class="mono">Ubicación</span><span>Design House Guatemala</span></div><div class="f"><span class="mono">Año</span><span>2026</span></div><div class="f"><span class="mono">Servicio</span><span>Fotografía</span></div><div class="f"><span class="mono">Imagen</span><span>Fotografía: Pórtico</span></div></div>
+    </div>
+  </div>
+</section>
+<section class="page">
+  <img class="img" style="position:absolute; left:0; top:0; height:100%; width:118mm; object-position:center" src="proyectos/dh-tzol/esfera.jpg">
   <span class="mono" style="position:absolute; left:8mm; bottom:8mm; color:#fff">Fotografía</span>
   <div style="position:absolute; left:136mm; right:18mm; top:18mm; bottom:16mm; display:flex; flex-direction:column; justify-content:space-between">
-    <div style="display:flex; justify-content:space-between"><span class="mono trav">Proyecto 08</span><span class="mono gris">Pórtico</span></div>
+    <div style="display:flex; justify-content:space-between"><span class="mono trav">Proyecto 11</span><span class="mono gris">Pórtico</span></div>
     <div>
       <h1 style="font-size:58pt">Tzol Arquitectura</h1>
       <div style="font-size:16pt; font-weight:300; margin:3mm 0 7mm">Design House Guatemala</div>
@@ -229,42 +262,9 @@ h2 { font-weight: 200; font-size: 34pt; line-height: 1.02; letter-spacing: -.02e
   </div>
 </section>
 <section class="page">
-  <div class="img" style="position:absolute; left:0; right:0; top:0; bottom:20mm; background-image:url('proyectos/dh-tzol/cortinas.jpg')"></div>
+  <img class="img" style="position:absolute; left:0; top:0; width:100%; height:calc(100% - 20mm)" src="proyectos/dh-tzol/cortinas.jpg">
   <div class="pie" style="bottom:7.5mm"><span class="mono gris">Tzol Arquitectura — Tzol Arquitectura — Fotografía: Pórtico</span>
-  <span class="mono gris">08.1</span></div>
-</section>
-<section class="page">
-  <div class="img" style="position:absolute; left:0; top:0; bottom:0; width:190mm; background-position:center; background-image:url('proyectos/dh-pendiente-2/mostrador-piedra.jpg')"></div>
-  <div style="position:absolute; left:202mm; right:14mm; top:16mm; bottom:14mm; display:flex; flex-direction:column; justify-content:space-between">
-    <span class="mono trav">Proyecto 09</span>
-    <div>
-      <h2 style="font-size:28pt">Estudio por confirmar</h2>
-      <p style="font-size:9pt; margin:3mm 0 5mm">Mostrador de madera con un árbol integrado sobre una base de piedra iluminada; repisas con piezas de cerámica y madera.</p>
-      <div class="ficha" style="border-top:.3mm solid var(--carbon); font-size:8pt"><div class="f"><span class="mono">Obra</span><span>Pendiente</span></div><div class="f"><span class="mono">Autor</span><span>Pendiente</span></div><div class="f"><span class="mono">Tipo</span><span>Interiorismo — Exposición</span></div><div class="f"><span class="mono">Ubicación</span><span>Design House Guatemala</span></div><div class="f"><span class="mono">Año</span><span>2026</span></div><div class="f"><span class="mono">Servicio</span><span>Fotografía</span></div><div class="f"><span class="mono">Imagen</span><span>Fotografía: Pórtico</span></div></div>
-    </div>
-  </div>
-</section>
-<section class="page">
-  <div class="img" style="position:absolute; left:0; top:0; bottom:0; width:190mm; background-position:center; background-image:url('proyectos/dh-pendiente-3/pinturas-circulares.jpg')"></div>
-  <div style="position:absolute; left:202mm; right:14mm; top:16mm; bottom:14mm; display:flex; flex-direction:column; justify-content:space-between">
-    <span class="mono trav">Proyecto 10</span>
-    <div>
-      <h2 style="font-size:28pt">Estudio por confirmar</h2>
-      <p style="font-size:9pt; margin:3mm 0 5mm">Obras circulares en tonos óxido sobre un muro azul profundo.</p>
-      <div class="ficha" style="border-top:.3mm solid var(--carbon); font-size:8pt"><div class="f"><span class="mono">Obra</span><span>Pendiente</span></div><div class="f"><span class="mono">Autor</span><span>Pendiente</span></div><div class="f"><span class="mono">Tipo</span><span>Interiorismo — Exposición</span></div><div class="f"><span class="mono">Ubicación</span><span>Design House Guatemala</span></div><div class="f"><span class="mono">Año</span><span>2026</span></div><div class="f"><span class="mono">Servicio</span><span>Fotografía</span></div><div class="f"><span class="mono">Imagen</span><span>Fotografía: Pórtico</span></div></div>
-    </div>
-  </div>
-</section>
-<section class="page">
-  <div class="img" style="position:absolute; left:0; top:0; bottom:0; width:190mm; background-position:center; background-image:url('proyectos/dh-pendiente-4/cava.jpg')"></div>
-  <div style="position:absolute; left:202mm; right:14mm; top:16mm; bottom:14mm; display:flex; flex-direction:column; justify-content:space-between">
-    <span class="mono trav">Proyecto 11</span>
-    <div>
-      <h2 style="font-size:28pt">Estudio por confirmar</h2>
-      <p style="font-size:9pt; margin:3mm 0 5mm">Cava de vinos bajo un plafón de formas orgánicas iluminado en cálido.</p>
-      <div class="ficha" style="border-top:.3mm solid var(--carbon); font-size:8pt"><div class="f"><span class="mono">Obra</span><span>Pendiente</span></div><div class="f"><span class="mono">Autor</span><span>Pendiente</span></div><div class="f"><span class="mono">Tipo</span><span>Interiorismo — Exposición</span></div><div class="f"><span class="mono">Ubicación</span><span>Design House Guatemala</span></div><div class="f"><span class="mono">Año</span><span>2026</span></div><div class="f"><span class="mono">Servicio</span><span>Fotografía</span></div><div class="f"><span class="mono">Imagen</span><span>Fotografía: Pórtico</span></div></div>
-    </div>
-  </div>
+  <span class="mono gris">11.1</span></div>
 </section>
 <section class="page oscura" style="padding:20mm 18mm">
   <div style="display:flex; flex-direction:column; justify-content:space-between; height:100%">

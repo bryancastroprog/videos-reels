@@ -12,11 +12,31 @@ Fotografía: @portico.fa
 
 #designhouseguatemala #interiorismo #arquitecturaguatemala #fotografiaarquitectonica #diseñointerior
 
+## Due Studio
+
+Mostrador de madera con un árbol integrado sobre una base de piedra iluminada; repisas con piezas de cerámica y madera.
+
+Estudio: Due Studio (@cuenta_del_estudio)
+Exposición: Design House Guatemala (@cuenta_design_house)
+Fotografía: @portico.fa
+
+#designhouseguatemala #interiorismo #arquitecturaguatemala #fotografiaarquitectonica #diseñointerior
+
 ## Equilátero Arquitectura
 
 Plafón curvo con un aro de luz roja sobre cortinas oscuras; un vano circular encendido marca el muro.
 
 Estudio: Equilátero Arquitectura (@cuenta_del_estudio)
+Exposición: Design House Guatemala (@cuenta_design_house)
+Fotografía: @portico.fa
+
+#designhouseguatemala #interiorismo #arquitecturaguatemala #fotografiaarquitectonica #diseñointerior
+
+## G Cantón
+
+Obras circulares en tonos óxido sobre un muro azul profundo.
+
+Estudio: G Cantón (@cuenta_del_estudio)
 Exposición: Design House Guatemala (@cuenta_design_house)
 Fotografía: @portico.fa
 
@@ -42,41 +62,21 @@ Fotografía: @portico.fa
 
 #designhouseguatemala #interiorismo #arquitecturaguatemala #fotografiaarquitectonica #diseñointerior
 
+## Tejido Urbano
+
+Cava de vinos bajo un plafón de formas orgánicas iluminado en cálido.
+
+Estudio: Tejido Urbano (@cuenta_del_estudio)
+Exposición: Design House Guatemala (@cuenta_design_house)
+Fotografía: @portico.fa
+
+#designhouseguatemala #interiorismo #arquitecturaguatemala #fotografiaarquitectonica #diseñointerior
+
 ## Tzol Arquitectura
 
 Un recorrido entre telas rojas suspendidas, musgo y esferas de luz que se abre hacia un patio blanco.
 
 Estudio: Tzol Arquitectura (@cuenta_del_estudio)
-Exposición: Design House Guatemala (@cuenta_design_house)
-Fotografía: @portico.fa
-
-#designhouseguatemala #interiorismo #arquitecturaguatemala #fotografiaarquitectonica #diseñointerior
-
-## Estudio por confirmar
-
-Mostrador de madera con un árbol integrado sobre una base de piedra iluminada; repisas con piezas de cerámica y madera.
-
-Estudio: [estudio por confirmar] (@cuenta_del_estudio)
-Exposición: Design House Guatemala (@cuenta_design_house)
-Fotografía: @portico.fa
-
-#designhouseguatemala #interiorismo #arquitecturaguatemala #fotografiaarquitectonica #diseñointerior
-
-## Estudio por confirmar
-
-Obras circulares en tonos óxido sobre un muro azul profundo.
-
-Estudio: [estudio por confirmar] (@cuenta_del_estudio)
-Exposición: Design House Guatemala (@cuenta_design_house)
-Fotografía: @portico.fa
-
-#designhouseguatemala #interiorismo #arquitecturaguatemala #fotografiaarquitectonica #diseñointerior
-
-## Estudio por confirmar
-
-Cava de vinos bajo un plafón de formas orgánicas iluminado en cálido.
-
-Estudio: [estudio por confirmar] (@cuenta_del_estudio)
 Exposición: Design House Guatemala (@cuenta_design_house)
 Fotografía: @portico.fa
 

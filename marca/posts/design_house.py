@@ -93,7 +93,7 @@ def ficha(p: dict, num: str) -> Image.Image:
     d.line([(M, y), (W - M, y)], fill=HUESO, width=2)
     y += 30
     autor = p["autor"] if p["autor"] != "Pendiente" else "Por confirmar"
-    for et, val in [("ESTUDIO", autor), ("EXPOSICIÓN", "Design House Guatemala"),
+    for et, val in [("AUTOR", autor), ("EXPOSICIÓN", "Design House Guatemala"),
                     ("AÑO", str(p["anio"])), ("FOTOGRAFÍA", "Pórtico")]:
         espaciado(d, (M, y + 4), et, F(MONO_L, 20), 4, TRAVERTINO)
         d.text((M + 260, y), val, font=F(SANS, 28), fill=HUESO)
@@ -134,8 +134,8 @@ def texto_post(p: dict) -> str:
 
 # encuadre de la portada de cada carrusel (x, y) para fotos horizontales
 ENCUADRE = {"dh-aura": (0.5, 0.5), "dh-equilatero": (0.28, 0.5), "dh-meraki": (0.45, 0.5),
-            "dh-par": (0.5, 0.5), "dh-tzol": (0.45, 0.5), "dh-pendiente-2": (0.4, 0.5),
-            "dh-pendiente-3": (0.3, 0.5), "dh-pendiente-4": (0.5, 0.5)}
+            "dh-par": (0.5, 0.5), "dh-tzol": (0.45, 0.5), "dh-due": (0.4, 0.5),
+            "dh-g-canton": (0.3, 0.5), "dh-tejido-urbano": (0.5, 0.5)}
 
 
 def main():
