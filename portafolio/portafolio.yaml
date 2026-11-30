@@ -142,6 +142,25 @@ proyectos:
       Sala de madera y cerámica verde con repisas iluminadas y sofá modular en verde menta.
     portada: sala.jpg
 
+  - id: dh-par
+    grupo: design-house
+    titulo: "PAR Studio"
+    indice: "Design House Guatemala"
+    obra: "Pendiente"
+    autor: "PAR Studio · Paisajismo: Paisajismo Nativo"
+    tipo: "Interiorismo y paisajismo — Exposición"
+    ubicacion: "Design House Guatemala"
+    anio: 2026
+    servicio: "Fotografía"
+    medio: foto
+    descripcion: >-
+      Interior rojo de PAR Studio con nichos de luz en media luna y cactus, visto a través de un
+      ventanal de herrería negra. Afuera, el jardín y la escultura de madera sobre el muro verde
+      son de Paisajismo Nativo.
+    portada: fachada-lunas.jpg
+    galeria: []
+    plena: [ventanal-escultura.jpg]
+
   - id: dh-tzol
     grupo: design-house
     titulo: "Tzol Arquitectura"
@@ -158,24 +177,6 @@ proyectos:
     portada: esfera.jpg
     galeria: []
     plena: [cortinas.jpg]
-
-  - id: dh-pendiente-1
-    grupo: design-house
-    titulo: "Estudio por confirmar"
-    indice: "Design House Guatemala"
-    obra: "Pendiente"
-    autor: "Pendiente"
-    tipo: "Interiorismo — Exposición"
-    ubicacion: "Design House Guatemala"
-    anio: 2026
-    servicio: "Fotografía"
-    medio: foto
-    descripcion: >-
-      Ventanal de herrería negra hacia un interior naranja con nichos de luz en media luna;
-      al frente, jardín con una esfera de concreto.
-    portada: fachada-lunas.jpg
-    galeria: []
-    plena: [ventanal-escultura.jpg]
 
   - id: dh-pendiente-2
     grupo: design-house
