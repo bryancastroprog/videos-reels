@@ -4,7 +4,7 @@ Reemplazar las @ entre paréntesis por las cuentas reales antes de publicar.
 
 ## Aura Studio
 
-Hilos tensados en azul y oro envuelven un mostrador escalonado azul bajo plafones de luz curvos. El piso se abre en jardineras iluminadas.
+Hilos tensados en azul y blanco envuelven un mostrador escalonado azul bajo plafones de luz curvos. El piso se abre en jardineras iluminadas.
 
 Estudio: Aura Studio (@cuenta_del_estudio)
 Exposición: Design House Guatemala (@cuenta_design_house)
