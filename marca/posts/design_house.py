@@ -68,6 +68,23 @@ def portada(foto: Path, estudio: str, num: str, cx=0.5, cy=0.5) -> Image.Image:
     return im
 
 
+def completa(foto: Path, titulo: str) -> Image.Image:
+    """La foto entera, sin recorte, sobre fondo carbón (para fotos horizontales)."""
+    im = Image.new("RGB", (W, H), CARBON)
+    f = Image.open(foto).convert("RGB")
+    ancho = W
+    alto = int(f.height * ancho / f.width)
+    if alto > H - 2 * M:
+        alto = H - 2 * M
+        ancho = int(f.width * alto / f.height)
+    f = f.resize((ancho, alto), Image.LANCZOS)
+    im.paste(f, ((W - ancho) // 2, (H - alto) // 2))
+    d = ImageDraw.Draw(im)
+    espaciado(d, (M, M), titulo.upper(), F(MONO, 22), 5, TRAVERTINO)
+    espaciado(d, (M, H - M - 26), "FOTOGRAFÍA — PÓRTICO", F(MONO_L, 20), 4, GRIS_CLARO)
+    return im
+
+
 def ficha(p: dict, num: str) -> Image.Image:
     im = Image.new("RGB", (W, H), CARBON)
     d = ImageDraw.Draw(im)
@@ -155,7 +172,11 @@ def main():
         cover.save(dest / "01_portada.jpg", quality=93)
         ficha(p, num).save(dest / "02_ficha.jpg", quality=93)
         for i, f in enumerate(fotos, 3):
-            recorte(Image.open(f), cx if f == fotos[0] else 0.5).save(dest / f"{i:02d}_foto.jpg", quality=93)
+            img = Image.open(f)
+            if f == fotos[0] and img.width > img.height:
+                completa(f, p["titulo"]).save(dest / f"{i:02d}_foto.jpg", quality=93)
+            else:
+                recorte(img, 0.5).save(dest / f"{i:02d}_foto.jpg", quality=93)
         portadas.append(cover)
         textos.append(texto_post(p))
     serie = portada_serie([PROYECTOS / p["id"] / p["portada"] for p in dh])
