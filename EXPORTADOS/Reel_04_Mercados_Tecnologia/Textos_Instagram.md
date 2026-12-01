@@ -19,4 +19,4 @@ En Build and Create Studio te ayudamos a diseñarlo.
 #desarrolloinmobiliario #tendenciasinmobiliarias #arquitectura #inversioninmobiliaria #inteligenciaartificial
 
 ## Portada
-Archivo: Portada_Mercados.png (el personaje señalando "¡Ojo, desarrolladores!", con el logo BC arriba).
+Archivo: Portada_Mercados.png (el personaje señalando "¡Ojo, desarrolladores!").
