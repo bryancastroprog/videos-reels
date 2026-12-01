@@ -124,16 +124,19 @@ def ficha(p: dict, num: str) -> Image.Image:
 def portada_serie(fotos: list[Path]) -> Image.Image:
     """Post de apertura: mosaico de 4 espacios + título de la serie."""
     im = Image.new("RGB", (W, H), CARBON)
-    lado = (W - 2 * M - 12) // 2
+    lado = 400
+    x0 = (W - 2 * lado - 12) // 2
     for i, f in enumerate(fotos[:4]):
         t = recorte(Image.open(f)).resize((lado, int(lado * H / W)))
         t = t.crop((0, 0, lado, lado))
-        im.paste(t, (M + (i % 2) * (lado + 12), 200 + (i // 2) * (lado + 12)))
+        im.paste(t, (x0 + (i % 2) * (lado + 12), 180 + (i // 2) * (lado + 12)))
     d = ImageDraw.Draw(im)
     espaciado(d, (M, M), "SERIE — 2026", F(MONO, 22), 5, TRAVERTINO)
-    y = 200 + 2 * lado + 12 + 50
+    y = 180 + 2 * lado + 12 + 50
     d.text((M - 5, y), "Design House", font=F(SANS_EL, 92), fill=HUESO)
     d.text((M - 5, y + 100), "Guatemala", font=F(SANS_EL, 92), fill=HUESO)
+    iso = isotipo(40, "hueso")
+    im.paste(iso, (W - M - iso.width, H - M - iso.height - 40), iso)
     espaciado(d, (W - M, H - M - 26), ARROBA.upper(), F(MONO_L, 20), 4, GRIS_CLARO, ancla="der")
     return im
 
