@@ -104,8 +104,7 @@ proyectos:
     servicio: "Fotografía"
     medio: foto
     descripcion: >-
-      Hilos tensados en azul y blanco envuelven un mostrador escalonado azul bajo
-      plafones de luz curvos. El piso se abre en jardineras iluminadas.
+      Hilos tensados en azul y blanco envuelven un mostrador azul escalonado bajo plafones de luz curvos. En el piso, jardineras iluminadas.
     portada: mostrador.jpg
     galeria: []
     plena: [anillo-luz.jpg, hilos.jpg, hilos-diagonal.jpg, jardinera.jpg]
@@ -123,7 +122,7 @@ proyectos:
     medio: foto
     formato: simple
     descripcion: >-
-      Mostrador de madera con un árbol integrado sobre una base de piedra iluminada; repisas con piezas de cerámica y madera.
+      Mostrador de madera con un árbol integrado sobre una base de piedra iluminada.
     portada: mostrador-piedra.jpg
 
   - id: dh-equilatero
@@ -139,7 +138,7 @@ proyectos:
     medio: foto
     formato: simple
     descripcion: >-
-      Plafón curvo con un aro de luz roja sobre cortinas oscuras; un vano circular encendido marca el muro.
+      Plafón curvo con un aro de luz roja y un vano circular iluminado entre cortinas.
     portada: aro-rojo.jpg
 
   - id: dh-g-canton
@@ -155,7 +154,7 @@ proyectos:
     medio: foto
     formato: simple
     descripcion: >-
-      Obras circulares en tonos óxido sobre un muro azul profundo.
+      Obras circulares en tonos óxido sobre un muro azul.
     portada: pinturas-circulares.jpg
 
   - id: dh-meraki
@@ -171,7 +170,7 @@ proyectos:
     medio: foto
     formato: simple
     descripcion: >-
-      Sala de madera y cerámica verde con repisas iluminadas y sofá modular en verde menta.
+      Sala con repisas iluminadas, revestimiento verde y sofá modular en verde menta.
     portada: sala.jpg
 
   - id: dh-par
@@ -186,9 +185,7 @@ proyectos:
     servicio: "Fotografía"
     medio: foto
     descripcion: >-
-      Interior rojo de PAR Studio con nichos de luz en media luna y cactus, visto a través de un
-      ventanal de herrería negra. Afuera, el jardín y la escultura de madera sobre el muro verde
-      son de Paisajismo Nativo.
+      Interior rojo de PAR Studio con luces en media luna y cactus, visto a través de un ventanal de herrería negra. El jardín y la escultura de madera sobre el muro son de Paisajismo Nativo.
     portada: fachada-lunas.jpg
     galeria: []
     plena: [ventanal-escultura.jpg]
@@ -206,7 +203,7 @@ proyectos:
     medio: foto
     formato: simple
     descripcion: >-
-      Cava de vinos bajo un plafón de formas orgánicas iluminado en cálido.
+      Cava de vinos bajo un plafón de formas orgánicas iluminado en tono cálido.
     portada: cava.jpg
 
   - id: dh-tzol
@@ -221,7 +218,7 @@ proyectos:
     servicio: "Fotografía"
     medio: foto
     descripcion: >-
-      Un recorrido entre telas rojas suspendidas, musgo y esferas de luz que se abre hacia un patio blanco.
+      Un recorrido entre telas rojas suspendidas y esferas de luz que se abre hacia un patio blanco.
     portada: esfera.jpg
     galeria: []
     plena: [cortinas.jpg]
