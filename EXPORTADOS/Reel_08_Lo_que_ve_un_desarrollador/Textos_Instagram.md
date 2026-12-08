@@ -9,6 +9,7 @@ Antes de comprar un terreno, hay que saber qué se puede construir ahí:
 ✔️ Cuánto deja.
 
 En Build and Create Studio lo resolvemos antes de que inviertas un quetzal.
+Y después, lo diseñamos.
 Estrategia y diseño para desarrolladores.
 
 📩 Escríbenos por DM
