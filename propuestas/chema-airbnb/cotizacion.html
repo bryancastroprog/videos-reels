@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pórtico · Cotización de fotografía para Airbnb</title>
+<!--
+  Cotización editable. Para cambiar un texto o un precio, editá este archivo y
+  volvé a exportar el PDF:
+    node herramientas/carta_pdf.js propuestas/chema-airbnb/cotizacion.html propuestas/chema-airbnb/Cotizacion_Portico_Airbnb_Chema.pdf
+  O desde el navegador: Archivo > Imprimir > Guardar como PDF, tamaño Carta,
+  márgenes "Ninguno" y "Gráficos de fondo" activado.
+-->
+<style>
+@font-face { font-family: "Archivo"; src: url("../../marca/fuentes/Archivo-Variable.ttf"); font-weight: 100 900; font-stretch: 62% 125%; }
+@font-face { font-family: "Plex Mono"; src: url("../../marca/fuentes/IBMPlexMono-Light.ttf"); font-weight: 300; }
+@font-face { font-family: "Plex Mono"; src: url("../../marca/fuentes/IBMPlexMono-Regular.ttf"); font-weight: 400; }
+
+:root { --carbon:#1C1B19; --hueso:#F2EEE7; --travertino:#B49A7A; --gris:#6E6A64; --gris2:#A9A39A; --linea:#D9D3C9; }
+@page { size: letter; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: transparent; }
+body { font-family: "Archivo", sans-serif; color: var(--carbon); font-size: 11.5pt; line-height: 1.45;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+.page { width: 8.5in; height: 11in; position: relative; overflow: hidden; background: var(--hueso);
+  padding: 0.5in 0.6in 0.5in; display: flex; flex-direction: column; }
+
+.mono { font-family: "Plex Mono", monospace; letter-spacing: .14em; text-transform: uppercase; font-size: 8.5pt; }
+.trav { color: var(--travertino); } .gris { color: var(--gris); }
+
+header { display: flex; justify-content: space-between; align-items: center;
+  border-bottom: .3mm solid var(--carbon); padding-bottom: 4mm; }
+header img { height: 10mm; }
+
+h1 { font-weight: 200; font-size: 34pt; line-height: 1.02; letter-spacing: -.02em; margin: 7mm 0 3mm; }
+.para { display: flex; gap: 3mm; margin-bottom: 4mm; }
+.apertura { font-weight: 300; font-size: 14pt; line-height: 1.4; max-width: 6.4in; }
+
+table { width: 100%; border-collapse: collapse; margin-top: 6mm; }
+thead th { background: var(--carbon); color: var(--hueso); font-weight: 400; text-align: left;
+  vertical-align: bottom; padding: 3.5mm 3mm; font-size: 10.5pt; line-height: 1.25; }
+thead th:first-child { font-family: "Plex Mono", monospace; font-size: 8.5pt; letter-spacing: .14em; text-transform: uppercase; }
+thead th.n { text-align: right; }
+tbody td { padding: 3.4mm 3mm; border-bottom: .25mm solid var(--linea); vertical-align: middle; }
+tbody td:first-child { font-size: 11.5pt; font-weight: 400; width: 33%; line-height: 1.25; }
+tbody td.n { text-align: right; font-size: 17pt; font-weight: 300; letter-spacing: -.01em; white-space: nowrap; }
+tbody td.n small { font-family: "Plex Mono", monospace; font-size: 7.5pt; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--travertino); margin-right: 1.5mm; }
+tbody tr:nth-child(even) td { background: #EAE5DC; }
+
+.condiciones { margin-top: 6mm; }
+.condiciones ul { list-style: none; border-top: .3mm solid var(--carbon); margin-top: 2.5mm; }
+.condiciones li { display: grid; grid-template-columns: 7mm 1fr; padding: 2mm 0; border-bottom: .2mm solid var(--linea);
+  font-size: 10.5pt; line-height: 1.4; }
+.condiciones li span { font-family: "Plex Mono", monospace; font-size: 8pt; color: var(--travertino); padding-top: .8mm; }
+
+.cierre { margin-top: 6mm; background: var(--carbon); color: var(--hueso); padding: 5mm 7mm;
+  display: flex; justify-content: space-between; align-items: center; gap: 8mm; }
+.cierre p { font-weight: 300; font-size: 13pt; line-height: 1.4; max-width: 5in; }
+.cierre img { height: 12mm; }
+</style>
+</head>
+<body>
+<section class="page">
+  <header>
+    <img src="../../marca/logo/portico_logo_horizontal_carbon.svg" alt="Pórtico">
+    <span class="mono gris">Cotización</span>
+  </header>
+
+  <h1>Cotización de fotografía para Airbnb</h1>
+  <div class="para"><span class="mono gris">Preparado para</span><span class="mono">Chema</span></div>
+  <p class="apertura">Sesiones de fotografía para apartamentos y casas, con imágenes editadas y listas para publicar en Airbnb.</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Zona</th>
+        <th class="n">Apartamento de 1 o 2 habitaciones</th>
+        <th class="n">Apartamento de 3 habitaciones</th>
+        <th class="n">Apartamento de 4 o más habitaciones y casas</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Ciudad Capital</td><td class="n">Q660</td><td class="n">Q810</td><td class="n"><small>Desde</small>Q940</td></tr>
+      <tr><td>Antigua Guatemala y aledaños</td><td class="n">Q940</td><td class="n">Q1,150</td><td class="n"><small>Desde</small>Q1,190</td></tr>
+      <tr><td>El Paredón y Puerto San José</td><td class="n">Q1,375</td><td class="n">Q1,550</td><td class="n"><small>Desde</small>Q1,625</td></tr>
+    </tbody>
+  </table>
+
+  <div class="condiciones">
+    <span class="mono gris">Alcance y condiciones</span>
+    <ul>
+      <li><span>01</span>Las tarifas son por propiedad e incluyen la sesión fotográfica de los ambientes acordados, la selección y edición de las imágenes y la entrega digital lista para publicar.</li>
+      <li><span>02</span>El cliente proporciona el parqueo en cada sesión. Los precios de la tabla ya contemplan esta condición.</li>
+      <li><span>03</span>La cantidad de habitaciones orienta la tarifa. El precio final se confirma según el metraje, los ambientes a fotografiar y el tiempo de trabajo. Terrazas, jardines, amenidades y áreas comunes se consideran al definir el alcance.</li>
+      <li><span>04</span>Las tarifas indicadas como «desde» se confirman antes de agendar, según las características de la propiedad.</li>
+      <li><span>05</span>La cantidad de fotografías y el plazo de entrega se acuerdan antes de la sesión.</li>
+    </ul>
+  </div>
+
+  <div class="cierre">
+    <p>Compartinos la ubicación, el número de habitaciones y los ambientes que querés incluir. Con gusto confirmamos la tarifa y coordinamos la sesión.</p>
+    <img src="../../marca/logo/portico_isotipo_hueso.svg" alt="">
+  </div>
+</section>
+</body>
+</html>
