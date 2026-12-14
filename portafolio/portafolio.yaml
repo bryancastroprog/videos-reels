@@ -157,12 +157,12 @@ proyectos:
       Obras circulares en tonos óxido sobre un muro azul.
     portada: pinturas-circulares.jpg
 
-  - id: dh-meraki
+  - id: dh-garaki
     grupo: design-house
-    titulo: "Meraki"
+    titulo: "Garaki"
     indice: "Design House Guatemala"
     obra: "Pendiente"
-    autor: "Meraki"
+    autor: "Garaki"
     tipo: "Interiorismo — Exposición"
     ubicacion: "Design House Guatemala"
     anio: 2026

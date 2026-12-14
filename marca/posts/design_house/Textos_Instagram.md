@@ -42,11 +42,11 @@ Fotografía: @portico.fa
 
 #designhouseguatemala #interiorismo #arquitecturaguatemala #fotografiaarquitectonica #diseñointerior
 
-## Meraki
+## Garaki
 
 Sala con repisas iluminadas, revestimiento verde y sofá modular en verde menta.
 
-Estudio: Meraki (@cuenta_del_estudio)
+Estudio: Garaki (@cuenta_del_estudio)
 Exposición: Design House Guatemala (@cuenta_design_house)
 Fotografía: @portico.fa
 

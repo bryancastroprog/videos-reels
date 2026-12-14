@@ -153,7 +153,7 @@ def texto_post(p: dict) -> str:
 
 
 # encuadre de la portada de cada carrusel (x, y) para fotos horizontales
-ENCUADRE = {"dh-aura": (0.5, 0.5), "dh-equilatero": (0.28, 0.5), "dh-meraki": (0.45, 0.5),
+ENCUADRE = {"dh-aura": (0.5, 0.5), "dh-equilatero": (0.28, 0.5), "dh-garaki": (0.45, 0.5),
             "dh-par": (0.5, 0.5), "dh-tzol": (0.45, 0.5), "dh-due": (0.4, 0.5),
             "dh-g-canton": (0.3, 0.5), "dh-tejido-urbano": (0.5, 0.5)}
 
