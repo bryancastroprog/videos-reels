@@ -15,7 +15,7 @@ SCRIPT = [
     (30.0, 36.4, "Porque el futuro del desarrollo inmobiliario no consiste únicamente en construir más, sino en acercar la ciudad a las personas."),
     (36.8, 40.0, "Build and Create Studio. Diseñamos pensando en el futuro."),
 ]
-KEY = {"hora", "dos", "tres", "cuatro", "anticiparnos", "zona", "oportunidad", "necesidades", "supermercados", "salud", "educación",
+KEY = {"arquitecto", "anticiparte", "hora", "dos", "tres", "cuatro", "anticiparnos", "zona", "oportunidad", "necesidades", "supermercados", "salud", "educación",
        "comercio", "entretenimiento", "trabajo", "evolucionarán", "futuro", "construir", "más", "acercar", "ciudad", "personas"}
 
 args = sys.argv[1:]
@@ -40,7 +40,7 @@ SUBS = Subs(WORDS, KEY, window=(T_SI - 0.05, wt("build", 1, 36.8) - 0.1))
 
 # scene boundaries from the narration
 T_HOUR1 = wt("hora", 1, 3.6); T_DOS = wt("dos", 1, 5.6); T_TRES = wt("tres", 1, 7.4); T_CUATRO = wt("cuatro", 1, 8.4)
-T_COMO = wt("como", 1, 9.4); T_CADA = wt("cada", 1, 13.4); T_COMO2 = wt("como", 3, None) or wt("como", 2, 23.4); T_PORQUE = wt("porque", 1, 30.0)
+T_COMO = wt("eres", 1, None) and wt("si", 2) or wt("como", 1, 9.4); T_CADA = wt("cada", 1, 13.4); T_COMO2 = wt("arquitecto", 1, None) and wt("como", 2) or wt("como", 3, None) or wt("como", 2, 23.4); T_PORQUE = wt("porque", 1, 30.0)
 T_SINO = wt("sino", 1, 33.6); T_BUILD = wt("build", 1, 36.8)
 END_VOICE = WORDS[-1]["e"]
 WINK = min(DUR - 1.4, END_VOICE + 0.6)
@@ -391,6 +391,7 @@ def frame(t):
     return s
 
 def main():
+    if "--times" in args: print(T_SI, T_COMO, T_CADA, T_COMO2, T_PORQUE, T_BUILD, DUR); return
     if "--preview" in args:
         for t in [float(x) for x in args[args.index("--preview") + 1].split(",")]:
             frame(t).makeImageSnapshot().save(f"/home/user/work/r10/prev/f_{t:05.2f}.png", skia.kPNG)
