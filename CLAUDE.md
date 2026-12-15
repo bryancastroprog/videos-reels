@@ -24,3 +24,12 @@
 - 9:16, 1080×1920, 30 fps, H.264/AAC. Voz a −14 LUFS, limpia, pausas comprimidas.
 - Si se pide quitar algo del cuadro: reencuadrar, no eliminar la toma.
 - Entregables en EXPORTADOS/<Reel_NN_Nombre>/ (rama reel-concepto-eficiencia).
+
+## Sello gráfico (diagramas y animación)
+- Los diagramas deben tener **calidad arquitectónica**: axonometrías/isométricas limpias, plantas, cortes y alzados,
+  jerarquía de grosores de línea, sombras proyectadas, poché, rótulos con líneas guía. Es el sello de BC.
+- La animación debe ser **progresiva y arquitectónica**: el dibujo se traza (línea) y luego se construye (volumen),
+  la cámara revela de lo particular a lo general (edificio → zona → ciudad).
+- **Enganchar desde el segundo 1**: movimiento en el primer cuadro (nunca pantalla quieta), ritmo de reel viral,
+  cada frase de la voz dispara un cambio visual.
+- Referencia: Reel 10 (barrio caminable isométrico, mapa de tráfico) como piso de calidad, no como techo.
