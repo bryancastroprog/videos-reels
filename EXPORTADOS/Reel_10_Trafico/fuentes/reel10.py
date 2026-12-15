@@ -20,7 +20,11 @@ KEY = {"hora", "dos", "tres", "cuatro", "anticiparnos", "zona", "oportunidad", "
 
 args = sys.argv[1:]
 WORDS = script_words(SCRIPT)
-if "--words" in args: WORDS = json.load(open(args[args.index("--words") + 1]))
+if "--words" in args:
+    WORDS = json.load(open(args[args.index("--words") + 1]))
+    for w in WORDS:
+        if w["t"] == "si": w["t"] = "Si"
+    DUR = round(WORDS[-1]["e"] + 2.0, 2)
 def wt(word, nth=1, default=None):
     """start time of the nth occurrence of a word (accent-insensitive prefix match)"""
     k = 0
@@ -31,17 +35,40 @@ def wt(word, nth=1, default=None):
     return default
 MOUTH = Mouth([(s, e) for s, e, _ in SCRIPT])
 if "--audio" in args: MOUTH.load(args[args.index("--audio") + 1])
-SUBS = Subs(WORDS, KEY, window=(0.3, wt("build", 1, 36.8) - 0.1))
+T_SI = wt("si", 1, 0.4)
+SUBS = Subs(WORDS, KEY, window=(T_SI - 0.05, wt("build", 1, 36.8) - 0.1))
 
 # scene boundaries from the narration
 T_HOUR1 = wt("hora", 1, 3.6); T_DOS = wt("dos", 1, 5.6); T_TRES = wt("tres", 1, 7.4); T_CUATRO = wt("cuatro", 1, 8.4)
-T_COMO = wt("como", 1, 9.4); T_CADA = wt("cada", 1, 13.4); T_COMO2 = wt("como", 2, 23.4); T_PORQUE = wt("porque", 1, 30.0)
+T_COMO = wt("como", 1, 9.4); T_CADA = wt("cada", 1, 13.4); T_COMO2 = wt("como", 3, None) or wt("como", 2, 23.4); T_PORQUE = wt("porque", 1, 30.0)
 T_SINO = wt("sino", 1, 33.6); T_BUILD = wt("build", 1, 36.8)
 END_VOICE = WORDS[-1]["e"]
 WINK = min(DUR - 1.4, END_VOICE + 0.6)
-SCENES = [(0.0, T_COMO - 0.2, "traffic"), (T_COMO - 0.2, T_CADA - 0.2, "anticipate"), (T_CADA - 0.2, T_COMO2 - 0.2, "needs"),
-          (T_COMO2 - 0.2, T_PORQUE - 0.2, "evolve"), (T_PORQUE - 0.2, T_BUILD - 0.2, "closer"), (T_BUILD - 0.2, DUR, "outro")]
+SCENES = ([(0.0, T_SI, "hook")] if T_SI > 1.0 else []) + [(max(0.0, T_SI - 0.25), T_COMO - 0.2, "traffic"), (T_COMO - 0.2, T_CADA - 0.2, "anticipate"), (T_CADA - 0.2, T_COMO2 - 0.2, "needs"),
+          (T_COMO2 - 0.2, T_PORQUE - 0.2, "evolve"), (T_PORQUE - 0.2, T_BUILD + 0.1, "closer"), (T_BUILD + 0.1, DUR, "outro")]
 TITLES = {"anticipate": "ANTICIPARSE", "needs": "CADA ZONA, UNA OPORTUNIDAD", "evolve": "¿CÓMO EVOLUCIONARÁN?", "closer": "ACERCAR LA CIUDAD"}
+
+
+# ---------------------------------------------------------------- hook: signature eyes
+def s_hook(cv, t, a):
+    up = 0
+    for i, sg in enumerate((-1, 1)):
+        e = ease(prog(t, 0.05 + i * 0.08, 0.3))
+        bl = 1 - 0.9 * math.exp(-((t - 1.15) / 0.06) ** 2)          # quick blink
+        ex = W / 2 + sg * 150; ey = 560
+        hh = 110 * e * bl
+        cv.drawOval(skia.Rect.MakeXYWH(ex - 120, ey - hh, 240, 2 * hh + 0.1), P(WHITE, a))
+        cv.drawOval(skia.Rect.MakeXYWH(ex - 120, ey - hh, 240, 2 * hh + 0.1), P(INK, a, stroke=10))
+        if hh > 20:
+            lx = 40 * math.sin(t * 3.2) if t < 1.0 else 40 * math.sin(3.2) * (1 - ease(prog(t, 1.0, 0.3)))
+            cv.save(); cv.clipRRect(skia.RRect.MakeOval(skia.Rect.MakeXYWH(ex - 120, ey - hh, 240, 2 * hh)))
+            cv.drawCircle(ex + lx, ey + 8, 58, P(NAVY, a)); cv.drawCircle(ex + lx, ey + 8, 28, P(INK, a))
+            cv.drawCircle(ex + lx + 20, ey - 14, 13, P(WHITE, a)); cv.restore()
+    k1 = ease(prog(t, 0.15, 0.35)); k2 = ease(prog(t, wt("desarrolladores", 1, 1.2) - 0.05, 0.35))
+    cv.save(); s1 = 0.8 + 0.2 * back(k1); cv.translate(W / 2, 820); cv.scale(s1, s1)
+    text(cv, "¡OJO ACÁ,", 0, 0, TT_XB, 110, INK, a * k1, "c"); cv.restore()
+    cv.save(); s2 = 0.8 + 0.2 * back(k2); cv.translate(W / 2, 940); cv.scale(s2, s2)
+    text(cv, "DESARROLLADORES!", 0, 0, TT_XB, 92, GOLD, a * k2, "c"); cv.restore()
 
 # ---------------------------------------------------------------- scene 1: traffic map
 VX = [160, 380, 600, 820, 960]; HY = [430, 610, 790, 970]
@@ -109,7 +136,7 @@ def s_traffic(cv, t, u, a):
     rrect(cv, 105, 345, 330, 46, 23, P(INK, 0.85 * a)); text(cv, "ESCENARIO HIPOTÉTICO", 270, 376, I_XB, 20, WHITE, a, "c", track=0.08)
 
 def traffic_title(cv, t):
-    a = ease(prog(t, 0.15, 0.5)) * (1 - ease(prog(t, T_COMO - 0.5, 0.4)))
+    a = ease(prog(t, max(0.15, T_SI - 0.2), 0.5)) * (1 - ease(prog(t, T_COMO - 0.5, 0.4)))
     text(cv, "¿Qué pasará con el tráfico", W / 2, 230 + (1 - a) * 20, TT_XB, 58, INK, a, "c")
     text(cv, "en los próximos años?", W / 2, 300 + (1 - a) * 20, TT_XB, 58, GOLD, a, "c")
 
@@ -216,67 +243,115 @@ def iso_box(cv, x, y, w, d, h, cx, cy, top, left, right, a, s=1.0, z0=0):
     for f, c_ in ((lf, left), (rf, right), (tp, top)):
         cv.drawPath(path(f), P(c_, a)); cv.drawPath(path(f), P(INK, 0.25 * a, stroke=2))
 
+T_CONS = wt("construir", 1, 32.6); T_ACER = wt("acercar", 1, 34.3)
+def tree(cv, x, y, r, a):
+    cv.drawLine(x, y, x, y - r * 0.9, P((120, 95, 70), a, stroke=4)); cv.drawCircle(x, y - r * 1.2, r, P((92, 156, 96), a))
+    cv.drawCircle(x - r * 0.3, y - r * 1.45, r * 0.45, P((128, 186, 120), 0.8 * a))
+def badge(cv, x, y, ic, a, sc=0.62):
+    if a <= 0: return
+    k = back(min(1, a)) if a < 1 else 1
+    cv.drawLine(x, y + 34, x, y + 70, P(GOLD, a, stroke=3))
+    cv.save(); cv.translate(x, y); cv.scale(k, k)
+    cv.drawCircle(0, 0, 38, P(WHITE, a)); cv.drawCircle(0, 0, 38, P(GOLD, a, stroke=5))
+    cv.save(); cv.scale(sc, sc); ic(cv, 0, 0, a, INK); cv.restore(); cv.restore()
+def windows(cv, x, y, w, d, h, z0, cx, cy, s, a, col=(255, 214, 140), step=34):
+    for r in range(int((h - 20) / step)):
+        for k in range(int(w / 34)):
+            z = z0 + 16 + r * step
+            q = [iso(x + 10 + k * 34, y + d, z, cx, cy, s), iso(x + 28 + k * 34, y + d, z, cx, cy, s),
+                 iso(x + 28 + k * 34, y + d, z + 16, cx, cy, s), iso(x + 10 + k * 34, y + d, z + 16, cx, cy, s)]
+            cv.drawPath(path(q), P(col, 0.9 * a))
+        for k in range(int(d / 34)):
+            z = z0 + 16 + r * step
+            q = [iso(x + w, y + 10 + k * 34, z, cx, cy, s), iso(x + w, y + 28 + k * 34, z, cx, cy, s),
+                 iso(x + w, y + 28 + k * 34, z + 16, cx, cy, s), iso(x + w, y + 10 + k * 34, z + 16, cx, cy, s)]
+            cv.drawPath(path(q), P(col, 0.55 * a))
+
 def s_closer(cv, t, u, a):
-    part2 = ease_io(prog(t, T_SINO - 0.1, 0.6))
-    # part 1: isolated towers far apart, long grey commutes ("construir más")
-    a1 = a * (1 - part2)
-    if a1 > 0:
-        spots = [(230, 560), (820, 520), (300, 960), (860, 940), (560, 720)]
-        for i, (x, y) in enumerate(spots):
-            k = ease(prog(u, 0.2 + i * 0.25, 0.5))
-            rrect(cv, x - 40, y - 170 * k, 80, 170 * k, 6, P(NAVY, a1));
-            for r in range(int(6 * k)):
-                cv.drawRect(skia.Rect.MakeXYWH(x - 28, y - 160 + r * 26, 56, 12), P(WHITE, 0.5 * a1))
-        for (p0, p1) in (((230, 560), (820, 520)), ((300, 960), (860, 940)), ((230, 560), (300, 960)), ((820, 520), (860, 940))):
-            pp = P(GREY, a1 * 0.7, stroke=5); pp.setPathEffect(skia.DashPathEffect.Make([16, 12], t * 40)); cv.drawLine(*p0, *p1, pp)
-        text(cv, "CONSTRUIR MÁS", W / 2, 1040, I_XB, 30, GREY, a1 * ease(prog(u, 0.4, 0.4)), "c", track=0.08)
-    # part 2: compact mixed-use block, everything close
-    if part2 > 0:
-        cx, cy, sc = W / 2 + 50, 800, 0.95
-        g = lambda d: ease(prog(t, T_SINO + d, 0.5)) * a * part2
-        gk = lambda d: clamp(ease(prog(t, T_SINO + d, 0.6)))
-        # park (left, ground level) with trees
-        iso_box(cv, -40, 230, 220, 170, 6, cx, cy, (150, 200, 140), (120, 170, 110), (110, 160, 100), g(0.0), sc)
-        for k in range(5):
-            px, py = iso(-10 + (k % 3) * 70, 260 + (k // 3) * 80, 40, cx, cy, sc)
-            cv.drawCircle(px, py, 20, P((88, 150, 88), g(0.0)))
-        # commercial podium (ground floor)
-        iso_box(cv, 0, 0, 300, 220, 60, cx, cy, (240, 232, 214), GOLD, (196, 146, 66), g(0.2), sc)
-        for k in range(4):     # shop fronts
-            q = [iso(20 + k * 70, 220, 8, cx, cy, sc), iso(70 + k * 70, 220, 8, cx, cy, sc), iso(70 + k * 70, 220, 48, cx, cy, sc), iso(20 + k * 70, 220, 48, cx, cy, sc)]
-            cv.drawPath(path(q), P((255, 240, 205), g(0.25)))
-        # office tower (back) and housing tower (front) on top of the podium
-        ho = 260 * gk(0.45); hh = 330 * gk(0.65)
-        iso_box(cv, 20, 20, 120, 110, ho, cx, cy, (232, 238, 246), (120, 142, 174), (98, 118, 150), g(0.45), sc, z0=60)
-        iso_box(cv, 170, 110, 110, 100, hh, cx, cy, (246, 240, 230), NAVY, NAVY2, g(0.65), sc, z0=60)
-        for r in range(int(hh / 40)):
-            for k in range(3):
-                q = [iso(185 + k * 32, 210, 80 + r * 40, cx, cy, sc), iso(205 + k * 32, 210, 80 + r * 40, cx, cy, sc),
-                     iso(205 + k * 32, 210, 100 + r * 40, cx, cy, sc), iso(185 + k * 32, 210, 100 + r * 40, cx, cy, sc)]
-                cv.drawPath(path(q), P((255, 214, 140), g(0.9) * 0.9))
-        # labels with leader lines
-        def tag(name, ax, ay, lx, ly, d):
-            k = ease(prog(t, T_SINO + d, 0.4)) * a * part2
-            if k <= 0: return
-            cv.drawLine(ax, ay, lx, ly, P(INK, 0.5 * k, stroke=3)); cv.drawCircle(ax, ay, 7, P(GOLD, k))
-            w_ = tw(name, I_XB, 22, 0.08) + 36
-            rrect(cv, lx - w_ / 2, ly - 32, w_, 46, 23, P(INK, 0.9 * k)); text(cv, name, lx, ly, I_XB, 22, WHITE, k, "c", track=0.08)
-        hx, hy = iso(225, 160, 60 + hh * 0.8, cx, cy, sc); tag("VIVIENDA", hx, hy, 870, 610, 0.9)
-        ox, oy = iso(40, 130, 60 + ho * 0.85, cx, cy, sc); tag("OFICINAS", ox, oy, 210, 560, 0.8)
-        sx_, sy_ = iso(250, 220, 30, cx, cy, sc); tag("COMERCIO", sx_, sy_, 870, 1010, 0.6)
-        px_, py_ = iso(70, 320, 10, cx, cy, sc); tag("PARQUE", px_, py_, 190, 1010, 0.4)
-        # people walking short distances between uses
-        for i in range(7):
-            ph = (t * 0.35 + i * 0.15) % 1.0
-            x0, y0 = iso(10, 300 + i * 10, 0, cx, cy, sc); x1, y1 = iso(150, 240, 0, cx, cy, sc)
-            cv.drawCircle(lerp(x0, x1, ph), lerp(y0, y1, ph) - 8, 7, P(INK, g(1.0)))
-        ck = ease(prog(t, T_SINO + 1.2, 0.5)) * a * part2
-        rrect(cv, 120, 395, 840, 64, 32, P(GOLD, ck))
-        text(cv, "VIVIR · TRABAJAR · COMPRAR · DISFRUTAR", W / 2, 438, I_XB, 30, INK, ck, "c", track=0.03)
+    """A whole walkable neighbourhood: housing first ("construir más"), then every daily need lands around it."""
+    zoom = 0.98 + 0.04 * ease_io(clamp(u / 7.5))
+    cv.save(); cv.translate(W / 2, 760); cv.scale(zoom, zoom); cv.translate(-W / 2, -760)
+    cx, cy, s = W / 2, 575, 0.79
+    g0 = ease(prog(t, T_PORQUE, 0.6)) * a
+    # ground plate + streets
+    plate = [iso(*p, 0, cx, cy, s) for p in ((-20, -20), (620, -20), (620, 620), (-20, 620))]
+    cv.drawPath(path(plate), P((236, 230, 216), g0))
+    side = [iso(-20, 620, 0, cx, cy, s), iso(620, 620, 0, cx, cy, s), iso(620, 620, -18, cx, cy, s), iso(-20, 620, -18, cx, cy, s)]
+    cv.drawPath(path(side), P((205, 196, 178), g0))
+    side2 = [iso(620, -20, 0, cx, cy, s), iso(620, 620, 0, cx, cy, s), iso(620, 620, -18, cx, cy, s), iso(620, -20, -18, cx, cy, s)]
+    cv.drawPath(path(side2), P((190, 180, 160), g0))
+    for (x0, y0, x1, y1) in ((-20, 280, 620, 340), (280, -20, 340, 620)):
+        q = [iso(x0, y0, 0, cx, cy, s), iso(x1, y0, 0, cx, cy, s), iso(x1, y1, 0, cx, cy, s), iso(x0, y1, 0, cx, cy, s)]
+        cv.drawPath(path(q), P((200, 200, 204), g0))
+    dp = P(WHITE, g0 * 0.9, stroke=3); dp.setPathEffect(skia.DashPathEffect.Make([14, 12], 0))
+    cv.drawLine(*iso(-20, 310, 0, cx, cy, s), *iso(620, 310, 0, cx, cy, s), dp)
+    cv.drawLine(*iso(310, -20, 0, cx, cy, s), *iso(310, 620, 0, cx, cy, s), dp)
+    G = lambda d: ease(prog(t, T_SINO + d, 0.45)) * a       # services after "sino"
+    H = lambda d: clamp(ease_io(prog(t, T_PORQUE + 0.5 + d * 3, 0.9)))  # housing grows on "construir más"
+    # park + plaza (front quadrant)
+    pk = G(0.75)
+    q = [iso(*p, 2, cx, cy, s) for p in ((360, 440), (600, 440), (600, 600), (360, 600))]
+    cv.drawPath(path(q), P((160, 206, 150), pk))
+    # items: (x, y, w, d, h, z0, colors, icon, delay, kind)
+    HOUS = (246, 240, 230), NAVY, NAVY2
+    items = [
+        (40, 40, 110, 110, 160, 0, ((232, 238, 246), (120, 142, 174), (98, 118, 150)), ic_work, 0.45, "svc"),   # offices
+        (180, 170, 80, 80, 70, 0, ((250, 250, 250), (226, 232, 236), (200, 208, 214)), ic_health, 0.30, "svc"),  # clinic
+        (380, 40, 100, 100, 250, 0, HOUS, None, 0.0, "house"),
+        (380, 180, 190, 80, 48, 0, ((240, 232, 214), GOLD, (196, 146, 66)), ic_cart, 0.0, "svc"),               # supermarket
+        (40, 380, 100, 100, 260, 0, HOUS, None, 0.15, "house"),
+        (170, 370, 100, 190, 52, 0, ((244, 236, 222), (214, 120, 90), (184, 98, 72)), ic_edu, 0.15, "svc"),     # school
+        (380, 360, 160, 70, 46, 0, ((240, 232, 214), GOLD, (196, 146, 66)), ic_shop, 0.6, "svc"),               # shops podium
+        (400, 360, 90, 70, 190, 46, HOUS, None, 0.3, "house"),                                                  # housing over shops
+    ]
+    items.sort(key=lambda it: it[0] + it[2] / 2 + it[1] + it[3] / 2)
+    badges = []
+    for (x, y, w, d, h, z0, (tc, lc, rc), ic, dl, kind) in items:
+        if kind == "house":
+            k = H(dl); hh = h * k; al = a * min(1, k * 4)
+        else:
+            k = G(dl); hh = h * (0.3 + 0.7 * k) if k > 0 else 0; al = k
+        if al <= 0 or hh <= 1: continue
+        iso_box(cv, x, y, w, d, hh, cx, cy, tc, lc, rc, al, s, z0=z0)
+        windows(cv, x, y, w, d, hh, z0, cx, cy, s, al, step=38 if kind == "house" else 30)
+        if ic is not None:
+            bx_, by_ = iso(x + w / 2, y + d / 2, z0 + h, cx, cy, s)
+            badges.append(((bx_, by_ + (62 if ic is ic_work else 0)), ic, G(dl + 0.15)))
+    # trees in the park and along the streets
+    for i, (tx, ty) in enumerate([(400, 470), (460, 520), (520, 470), (560, 560), (420, 570), (250, 250), (360, 260), (250, 360), (580, 360)]):
+        px, py = iso(tx, ty, 0, cx, cy, s); tree(cv, px, py, 14 if i < 5 else 11, G(0.75 + i * 0.04))
+    # fun / plaza badge over the park
+    badges.append((iso(480, 520, 60, cx, cy, s), ic_fun, G(0.9)))
+    # people walking short distances along the streets
+    pa = ease(prog(t, T_ACER - 0.2, 0.5)) * a
+    for i in range(14):
+        ph = (t * 0.10 + i * 0.137) % 1.0
+        if i % 2: x_, y_ = -10 + ph * 620, 292 + (i % 4) * 9
+        else: x_, y_ = 292 + (i % 4) * 9, -10 + ph * 620
+        px, py = iso(x_, y_, 0, cx, cy, s)
+        cv.drawCircle(px, py - 9, 6, P(GOLD if i % 3 == 0 else INK, pa)); cv.drawCircle(px, py - 18, 4, P(SKIN_S, pa))
+    # walkable radius
+    rk = ease_io(prog(t, T_ACER, 1.0)) * a
+    if rk > 0:
+        ccx, ccy = iso(310, 310, 0, cx, cy, s); R = 330 * rk * s
+        rp = P(GOLD, rk, stroke=5); rp.setPathEffect(skia.DashPathEffect.Make([18, 12], -t * 30))
+        ov = skia.Rect.MakeLTRB(ccx - R * 1.2247, ccy - R * 0.7071, ccx + R * 1.2247, ccy + R * 0.7071)
+        cv.drawOval(ov, P(GOLD, 0.07 * rk)); cv.drawOval(ov, rp)
+        cv.drawCircle(ccx, ccy, 10, P(GOLD, rk)); cv.drawCircle(ccx, ccy, 18, P(GOLD, 0.3 * rk, stroke=3))
+    for (bx, by), ic, ba in badges: badge(cv, bx, by - 70, ic, ba * a)
+    cv.restore()
+    # headline chip: CONSTRUIR MÁS (grey) -> TODO A DISTANCIA CAMINABLE (gold)
+    c1 = ease(prog(t, T_CONS, 0.35)) * (1 - ease(prog(t, T_SINO, 0.3))) * a
+    if c1 > 0:
+        rrect(cv, W / 2 - 200, 370, 400, 62, 31, P(GREY, c1)); text(cv, "CONSTRUIR MÁS", W / 2, 412, I_XB, 28, WHITE, c1, "c", track=0.06)
+    c2 = ease(prog(t, T_ACER, 0.4)) * a
+    if c2 > 0:
+        rrect(cv, W / 2 - 330, 370 + (1 - c2) * 10, 660, 62, 31, P(GOLD, c2))
+        text(cv, "TODO A DISTANCIA CAMINABLE", W / 2, 412 + (1 - c2) * 10, I_XB, 28, INK, c2, "c", track=0.04)
 
 # ---------------------------------------------------------------- outro
 def s_outro(cv, t, u, a):
-    k = prog(t, T_BUILD, 0.7)
+    k = prog(t, T_BUILD + 0.2, 0.7)
     if k > 0:
         sc = 0.7 + 0.3 * back(k)
         cv.save(); cv.translate(W / 2, 520); cv.scale(sc, sc); draw_logo(cv, 0, 0, 720, ease(k)); cv.restore()
@@ -293,14 +368,16 @@ FN = {"traffic": s_traffic, "anticipate": s_anticipate, "needs": s_needs, "evolv
 def frame(t):
     s = skia.Surface(W, H); cv = s.getCanvas()
     background(cv, t)
-    card(cv, ease(prog(t, 0.0, 0.35)) * (1 - ease(prog(t, T_BUILD - 0.35, 0.35))))
+    card(cv, ease(prog(t, 0.0 if T_SI < 1 else T_SI - 0.35, 0.35)) * (1 - ease(prog(t, T_BUILD - 0.1, 0.35))))
     for i, (s0, e0, key) in enumerate(SCENES):
         if not (s0 - 0.4 <= t < e0 + 0.4): continue
-        fin = ease(prog(t, s0 - 0.15, 0.35)) if i > 0 else 1.0
-        fout = (1 - ease(prog(t, e0 - 0.2, 0.35))) if i < len(SCENES) - 1 else 1.0
+        fin = (ease(prog(t, s0 - 0.15, 0.35)) if SCENES[i - 1][2] != "hook" else ease(prog(t, s0 + 0.1, 0.3))) if i > 0 else 1.0
+        fout = (1 - ease(prog(t, e0 - 0.2, 0.35))) if (i < len(SCENES) - 1 and key != "hook") else 1.0
+        if key == "hook": fout = 1 - ease(prog(t, e0 - 0.3, 0.3))
         a = fin * fout
         if a <= 0: continue
         if key == "outro": s_outro(cv, t, t - s0, a); continue
+        if key == "hook": s_hook(cv, t, a); continue
         cv.save(); cv.clipRRect(skia.RRect.MakeRectXY(CARD, 46, 46))
         FN[key](cv, t, t - s0, a)
         cv.restore()
@@ -308,7 +385,7 @@ def frame(t):
             ta = ease(prog(t, s0 + 0.1, 0.4)) * fout
             text(cv, TITLES[key], W / 2, 280 + (1 - ta) * 20, TT_XB, 54, GOLD, ta, "c", track=0.03)
     traffic_title(cv, t)
-    blinks = [b for b in (2.4, 6.1, 10.3, 14.8, 19.6, 24.4, 28.9, 33.2, 37.5) if abs(b - WINK) > 0.6]
+    blinks = [b for b in (2.9, 6.1, 10.3, 14.8, 19.6, 24.4, 28.9, 33.2, 37.5) if abs(b - WINK) > 0.6]
     character(cv, t, MOUTH(t), blinks=blinks, winks=(WINK,), tilt_window=(T_BUILD, T_BUILD + 2.6))
     SUBS.draw(cv, t)
     return s
