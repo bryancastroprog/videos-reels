@@ -94,6 +94,7 @@ def box(cv, c, b, a, kline=1.0, kfill=1.0, gold_edge=0.0):
     h = b["h"] * b.get("g", 1)
     if a <= 0 or h <= 0.5: return
     top, left, right, win = USE[b["use"]]
+    top = b.get("top", top)
     L = [c(x, y + d, z0), c(x + w, y + d, z0), c(x + w, y + d, z0 + h), c(x, y + d, z0 + h)]
     R = [c(x + w, y, z0), c(x + w, y + d, z0), c(x + w, y + d, z0 + h), c(x + w, y, z0 + h)]
     T = [c(x, y, z0 + h), c(x + w, y, z0 + h), c(x + w, y + d, z0 + h), c(x, y + d, z0 + h)]
@@ -500,4 +501,5 @@ def main():
     enc.stdin.close(); enc.wait()
     print(json.dumps({"wink": WINK, "dur": DUR}))
 
-main()
+if __name__ == "__main__":
+    main()
