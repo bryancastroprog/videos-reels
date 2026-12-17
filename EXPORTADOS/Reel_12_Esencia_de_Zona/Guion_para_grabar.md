@@ -1,4 +1,4 @@
-# Reel 12 — La esencia de la zona · Guion para grabar (≈ 35 s)
+# Reel 12 — La esencia de la zona · Guion para grabar (≈ 37 s)
 
 ¡Ojo acá, desarrolladores!
 Cada zona tiene una identidad. Y esa identidad la definen sus vecinos.
