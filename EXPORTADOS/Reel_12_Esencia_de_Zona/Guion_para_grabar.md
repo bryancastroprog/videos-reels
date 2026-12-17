@@ -9,7 +9,7 @@ Antes de diseñar, pregúntate: ¿quién vive aquí hoy? ¿Y quién va a vivir a
 Esa respuesta te lleva a un segmento específico.
 Cuando tu proyecto gira en torno a la esencia de la zona, es más fácil acertarle… y reducir el riesgo de tu inversión.
 Como arquitecto, te recomiendo: lee la esencia de la zona antes de invertir.
-Build and Create Studio.
+Te apoyamos a diseñarlo en Build and Create Studio.
 
 Grabar de noche, cuarto con cortinas, celular a 20 cm, modo avión. Empezar a hablar 2 s después de grabar.
 

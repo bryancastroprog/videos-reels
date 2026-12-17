@@ -8,7 +8,7 @@ from icons import ic_cart, ic_health, ic_edu, ic_shop, ic_fun, ic_work
 Cam, box, shadow, plot, tree, badge, tag, chip, trim_paint = K.Cam, K.box, K.shadow, K.plot, K.tree, K.badge, K.tag, K.chip, K.trim_paint
 borg, BS, INNER, PROJECT, PARK, depth = K.borg, K.BS, K.INNER, K.PROJECT, K.PARK, K.depth
 
-DUR = 37.4
+DUR = 39.2
 SCRIPT = [
     (0.0, 1.9, "¡Ojo acá, desarrolladores!"),
     (2.2, 6.4, "Cada zona tiene una identidad. Y esa identidad la definen sus vecinos."),
@@ -19,7 +19,7 @@ SCRIPT = [
     (21.1, 23.2, "Esa respuesta te lleva a un segmento específico."),
     (23.5, 29.0, "Cuando tu proyecto gira en torno a la esencia de la zona, es más fácil acertarle… y reducir el riesgo de tu inversión."),
     (29.3, 33.4, "Como arquitecto, te recomiendo: lee la esencia de la zona antes de invertir."),
-    (33.8, 35.4, "Build and Create Studio."),
+    (33.8, 37.2, "Te apoyamos a diseñarlo en Build and Create Studio."),
 ]
 KEY = {"identidad", "vecinos", "gira", "torno", "acertarle", "reducir", "esencia", "verdes", "naturaleza", "deportivas", "movimiento", "día", "noche", "hoy", "mañana", "segmento",
        "específico", "riesgo", "inversión", "arquitecto", "lee", "zona"}
@@ -42,11 +42,11 @@ T_CADA = wt("cada", 1, 2.2); T_ESEN = wt("identidad", 1, 3.6); T_VEC = wt("vecin
 T_VERDES = wt("hay", 1, 6.5); T_DEP = wt("zonas", 2, 9.7); T_DN = wt("zonas", 3, 12.9); T_NOCHE = wt("despiertan", 1, 14.6)
 T_ANTES = wt("antes", 1, 16.2); T_HOY = wt("hoy", 1, 18.3); T_MAN = wt("mañana", 1, 20.0)
 T_ESA = wt("esa", 1, 20.9); T_SEG = wt("segmento", 1, 22.0); T_Y2 = wt("cuando", 1, 23.5) - 0.1; T_GIRA = wt("gira", 2, 24.4); T_ACER = wt("acertarle", 1, 27.0); T_REDU = wt("reducir", 1, 27.8)
-T_COMO = wt("como", 1, 27.3); T_LEE = wt("lee", 1, 29.3); T_BUILD = wt("build", 1, 31.8)
+T_COMO = wt("como", 1, 27.3); T_LEE = wt("lee", 1, 29.3); T_TE = wt("apoyamos", 1, 34.0) - 0.15; T_BUILD = wt("build", 1, 35.4)
 END_VOICE = WORDS[-1]["e"]; WINK = min(DUR - 1.4, END_VOICE + 0.6)
-SUBS = Subs(WORDS, KEY, window=(T_CADA - 0.05, T_BUILD - 0.1))
+SUBS = Subs(WORDS, KEY, window=(T_CADA - 0.05, T_TE - 0.1))
 SCENES = [(0.0, T_CADA, "hook"), (T_CADA - 0.15, T_VERDES, "essence"), (T_VERDES, T_DEP, "green"), (T_DEP, T_DN, "sport"),
-          (T_DN, T_ANTES, "night"), (T_ANTES, T_Y2, "people"), (T_Y2, T_COMO, "risk"), (T_COMO, T_BUILD, "layers"), (T_BUILD, DUR, "outro")]
+          (T_DN, T_ANTES, "night"), (T_ANTES, T_Y2, "people"), (T_Y2, T_COMO, "risk"), (T_COMO, T_TE, "layers"), (T_TE, DUR, "outro")]
 TITLES = {"risk": "LA ESENCIA AL CENTRO", "essence": "LA IDENTIDAD DE LA ZONA", "green": "ZONA ECOLÓGICA", "sport": "ZONA DEPORTIVA", "night": "DÍA Y NOCHE",
           "people": "¿QUIÉN LA HABITA?", "risk": "LA ESENCIA AL CENTRO", "layers": "LEE LA ZONA"}
 
@@ -300,20 +300,23 @@ def s_layers(cv, t, u, a):
     chip(cv, "ANTES DE INVERTIR", 360, ease(prog(t, T_LEE, 0.4)) * a)
 
 def s_outro(cv, t, u, a):
+    for i, (ln, col) in enumerate((("TE APOYAMOS", INK), ("A DISEÑARLO", GOLD))):
+        h = ease(prog(t, T_TE + 0.05 + i * 0.35, 0.45))
+        if h > 0: text(cv, ln, W / 2, 290 + i * 92 + (1 - h) * 30, TT_XB, 84, col, h, "c", track=0.02)
     k = prog(t, T_BUILD + 0.1, 0.7)
     if k > 0:
-        sc = 0.7 + 0.3 * back(k); cv.save(); cv.translate(W / 2, 560); cv.scale(sc, sc); draw_logo(cv, 0, 0, 720, ease(k)); cv.restore()
+        sc = 0.7 + 0.3 * back(k); cv.save(); cv.translate(W / 2, 720); cv.scale(sc, sc); draw_logo(cv, 0, 0, 720, ease(k)); cv.restore()
     c2 = ease(prog(t, T_BUILD + 0.9, 0.5))
     if c2 > 0:
-        rrect(cv, W / 2 - 250, 900 + (1 - c2) * 16, 500, 76, 38, P(GOLD, c2))
-        text(cv, "www.bcarqstudio.com", W / 2, 950 + (1 - c2) * 16, I_XB, 34, INK, c2, "c", track=0.04)
+        rrect(cv, W / 2 - 250, 1060 + (1 - c2) * 16, 500, 76, 38, P(GOLD, c2))
+        text(cv, "www.bcarqstudio.com", W / 2, 1110 + (1 - c2) * 16, I_XB, 34, INK, c2, "c", track=0.04)
 
 FN = {"hook": lambda cv, t, u, a: s_hook(cv, t, a), "essence": s_essence, "green": s_green, "sport": s_sport, "night": s_night,
       "people": s_people, "risk": s_risk, "layers": s_layers}
 def frame(t):
     s = skia.Surface(W, H); cv = s.getCanvas()
     background(cv, t)
-    card(cv, 1 - ease(prog(t, T_BUILD - 0.1, 0.35)))
+    card(cv, 1 - ease(prog(t, T_TE - 0.1, 0.35)))
     for i, (s0, e0, key) in enumerate(SCENES):
         if not (s0 - 0.35 <= t < e0 + 0.35): continue
         fin = ease(prog(t, s0 - 0.15, 0.3)) if i > 0 else 1.0
@@ -327,12 +330,12 @@ def frame(t):
             text(cv, TITLES[key], W / 2, 280 + (1 - ta) * 20, TT_XB, 54, GOLD, ta, "c", track=0.03)
     hook_overlay(cv, t)
     blinks = [b for b in (3.1, 7.4, 12.2, 17.3, 21.5, 26.2, 30.1) if abs(b - WINK) > 0.6]
-    character(cv, t, MOUTH(t), blinks=blinks, winks=(WINK,), tilt_window=(T_BUILD, T_BUILD + 2.4))
+    character(cv, t, MOUTH(t), blinks=blinks, winks=(WINK,), tilt_window=(T_TE, T_BUILD + 2.4))
     SUBS.draw(cv, t)
     return s
 
 def main():
-    if "--times" in args: print({k: round(v, 2) for k, v in dict(CADA=T_CADA, VERDES=T_VERDES, DEP=T_DEP, DN=T_DN, ANTES=T_ANTES, Y2=T_Y2, GIRA=T_GIRA, ACER=T_ACER, REDU=T_REDU, COMO=T_COMO, BUILD=T_BUILD, DUR=DUR).items()}); return
+    if "--times" in args: print({k: round(v, 2) for k, v in dict(CADA=T_CADA, VERDES=T_VERDES, DEP=T_DEP, DN=T_DN, ANTES=T_ANTES, Y2=T_Y2, GIRA=T_GIRA, ACER=T_ACER, REDU=T_REDU, COMO=T_COMO, TE=T_TE, BUILD=T_BUILD, DUR=DUR).items()}); return
     if "--preview" in args:
         for t in [float(x) for x in args[args.index("--preview") + 1].split(",")]:
             frame(t).makeImageSnapshot().save(f"/home/user/work/r12/prev/f_{t:05.2f}.png", skia.kPNG)
