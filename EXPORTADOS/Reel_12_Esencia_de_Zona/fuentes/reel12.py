@@ -42,7 +42,7 @@ T_CADA = wt("cada", 1, 2.2); T_ESEN = wt("identidad", 1, 3.6); T_VEC = wt("vecin
 T_VERDES = wt("hay", 1, 6.5); T_DEP = wt("zonas", 2, 9.7); T_DN = wt("zonas", 3, 12.9); T_NOCHE = wt("despiertan", 1, 14.6)
 T_ANTES = wt("antes", 1, 16.2); T_HOY = wt("hoy", 1, 18.3); T_MAN = wt("mañana", 1, 20.0)
 T_ESA = wt("esa", 1, 20.9); T_SEG = wt("segmento", 1, 22.0); T_Y2 = wt("cuando", 1, 23.5) - 0.1; T_GIRA = wt("gira", 2, 24.4); T_ACER = wt("acertarle", 1, 27.0); T_REDU = wt("reducir", 1, 27.8)
-T_COMO = wt("como", 1, 27.3); T_LEE = wt("lee", 1, 29.3); T_TE = wt("apoyamos", 1, 34.0) - 0.15; T_BUILD = wt("build", 1, 35.4)
+T_COMO = wt("como", 1, 27.3); T_LEE = wt("lee", 1, 29.3); T_BUILD = wt("build", 1, 35.4); _ap = wt("apoyamos"); T_TE = _ap - 0.15 if _ap else T_BUILD - 0.05
 END_VOICE = WORDS[-1]["e"]; WINK = min(DUR - 1.4, END_VOICE + 0.6)
 SUBS = Subs(WORDS, KEY, window=(T_CADA - 0.05, T_TE - 0.1))
 SCENES = [(0.0, T_CADA, "hook"), (T_CADA - 0.15, T_VERDES, "essence"), (T_VERDES, T_DEP, "green"), (T_DEP, T_DN, "sport"),
