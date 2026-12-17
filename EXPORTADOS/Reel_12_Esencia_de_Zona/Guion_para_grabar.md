@@ -1,13 +1,13 @@
-# Reel 12 — La esencia de la zona · Guion para grabar (≈ 33 s)
+# Reel 12 — La esencia de la zona · Guion para grabar (≈ 35 s)
 
 ¡Ojo acá, desarrolladores!
-Cada zona tiene una esencia. Y tu proyecto tiene que hablar su mismo idioma.
+Cada zona tiene una identidad. Y esa identidad la definen sus vecinos.
 Hay zonas verdes, donde la gente busca naturaleza y aire libre.
 Zonas deportivas, donde la vida gira alrededor del movimiento.
 Zonas que viven de día… y zonas que despiertan de noche.
 Antes de diseñar, pregúntate: ¿quién vive aquí hoy? ¿Y quién va a vivir aquí mañana?
 Esa respuesta te lleva a un segmento específico.
-Y un proyecto diseñado para su segmento reduce el riesgo de tu inversión.
+Cuando tu proyecto gira en torno a la esencia de la zona, es más fácil acertarle… y reducir el riesgo de tu inversión.
 Como arquitecto, te recomiendo: lee la esencia de la zona antes de invertir.
 Build and Create Studio.
 

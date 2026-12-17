@@ -8,20 +8,20 @@ from icons import ic_cart, ic_health, ic_edu, ic_shop, ic_fun, ic_work
 Cam, box, shadow, plot, tree, badge, tag, chip, trim_paint = K.Cam, K.box, K.shadow, K.plot, K.tree, K.badge, K.tag, K.chip, K.trim_paint
 borg, BS, INNER, PROJECT, PARK, depth = K.borg, K.BS, K.INNER, K.PROJECT, K.PARK, K.depth
 
-DUR = 35.4
+DUR = 37.4
 SCRIPT = [
     (0.0, 1.9, "¡Ojo acá, desarrolladores!"),
-    (2.2, 6.2, "Cada zona tiene una esencia. Y tu proyecto tiene que hablar su mismo idioma."),
-    (6.5, 9.4, "Hay zonas verdes, donde la gente busca naturaleza y aire libre."),
-    (9.7, 12.6, "Zonas deportivas, donde la vida gira alrededor del movimiento."),
-    (12.9, 15.9, "Zonas que viven de día… y zonas que despiertan de noche."),
-    (16.2, 20.6, "Antes de diseñar, pregúntate: ¿quién vive aquí hoy? ¿Y quién va a vivir aquí mañana?"),
-    (20.9, 23.0, "Esa respuesta te lleva a un segmento específico."),
-    (23.3, 27.0, "Y un proyecto diseñado para su segmento reduce el riesgo de tu inversión."),
-    (27.3, 31.4, "Como arquitecto, te recomiendo: lee la esencia de la zona antes de invertir."),
-    (31.8, 33.4, "Build and Create Studio."),
+    (2.2, 6.4, "Cada zona tiene una identidad. Y esa identidad la definen sus vecinos."),
+    (6.7, 9.6, "Hay zonas verdes, donde la gente busca naturaleza y aire libre."),
+    (9.9, 12.8, "Zonas deportivas, donde la vida gira alrededor del movimiento."),
+    (13.1, 16.1, "Zonas que viven de día… y zonas que despiertan de noche."),
+    (16.4, 20.8, "Antes de diseñar, pregúntate: ¿quién vive aquí hoy? ¿Y quién va a vivir aquí mañana?"),
+    (21.1, 23.2, "Esa respuesta te lleva a un segmento específico."),
+    (23.5, 29.0, "Cuando tu proyecto gira en torno a la esencia de la zona, es más fácil acertarle… y reducir el riesgo de tu inversión."),
+    (29.3, 33.4, "Como arquitecto, te recomiendo: lee la esencia de la zona antes de invertir."),
+    (33.8, 35.4, "Build and Create Studio."),
 ]
-KEY = {"esencia", "idioma", "verdes", "naturaleza", "deportivas", "movimiento", "día", "noche", "hoy", "mañana", "segmento",
+KEY = {"identidad", "vecinos", "gira", "torno", "acertarle", "reducir", "esencia", "verdes", "naturaleza", "deportivas", "movimiento", "día", "noche", "hoy", "mañana", "segmento",
        "específico", "riesgo", "inversión", "arquitecto", "lee", "zona"}
 args = sys.argv[1:]
 WORDS = script_words(SCRIPT)
@@ -38,17 +38,17 @@ def wt(word, nth=1, default=None):
 MOUTH = Mouth([(s, e) for s, e, _ in SCRIPT])
 if "--audio" in args: MOUTH.load(args[args.index("--audio") + 1])
 
-T_CADA = wt("cada", 1, 2.2); T_ESEN = wt("esencia", 1, 3.6); T_IDI = wt("idioma", 1, 5.6)
+T_CADA = wt("cada", 1, 2.2); T_ESEN = wt("identidad", 1, 3.6); T_VEC = wt("vecinos", 1, 5.8)
 T_VERDES = wt("hay", 1, 6.5); T_DEP = wt("zonas", 2, 9.7); T_DN = wt("zonas", 3, 12.9); T_NOCHE = wt("despiertan", 1, 14.6)
 T_ANTES = wt("antes", 1, 16.2); T_HOY = wt("hoy", 1, 18.3); T_MAN = wt("mañana", 1, 20.0)
-T_ESA = wt("esa", 1, 20.9); T_SEG = wt("segmento", 1, 22.0); T_Y2 = wt("proyecto", 2, 23.6) - 0.3; T_REDU = wt("reduce", 1, 25.3)
+T_ESA = wt("esa", 1, 20.9); T_SEG = wt("segmento", 1, 22.0); T_Y2 = wt("cuando", 1, 23.5) - 0.1; T_GIRA = wt("gira", 2, 24.4); T_ACER = wt("acertarle", 1, 27.0); T_REDU = wt("reducir", 1, 27.8)
 T_COMO = wt("como", 1, 27.3); T_LEE = wt("lee", 1, 29.3); T_BUILD = wt("build", 1, 31.8)
 END_VOICE = WORDS[-1]["e"]; WINK = min(DUR - 1.4, END_VOICE + 0.6)
 SUBS = Subs(WORDS, KEY, window=(T_CADA - 0.05, T_BUILD - 0.1))
 SCENES = [(0.0, T_CADA, "hook"), (T_CADA - 0.15, T_VERDES, "essence"), (T_VERDES, T_DEP, "green"), (T_DEP, T_DN, "sport"),
           (T_DN, T_ANTES, "night"), (T_ANTES, T_Y2, "people"), (T_Y2, T_COMO, "risk"), (T_COMO, T_BUILD, "layers"), (T_BUILD, DUR, "outro")]
-TITLES = {"essence": "LA ESENCIA DE LA ZONA", "green": "ZONA ECOLÓGICA", "sport": "ZONA DEPORTIVA", "night": "DÍA Y NOCHE",
-          "people": "¿QUIÉN LA HABITA?", "risk": "MENOS RIESGO", "layers": "LEE LA ZONA"}
+TITLES = {"risk": "LA ESENCIA AL CENTRO", "essence": "LA IDENTIDAD DE LA ZONA", "green": "ZONA ECOLÓGICA", "sport": "ZONA DEPORTIVA", "night": "DÍA Y NOCHE",
+          "people": "¿QUIÉN LA HABITA?", "risk": "LA ESENCIA AL CENTRO", "layers": "LEE LA ZONA"}
 
 GREEN = (96, 158, 98); GREEN_T = (150, 200, 140); COURT = (92, 150, 170); NIGHT = (22, 30, 52)
 def CAM(): return Cam(0.60, 0, 20, cy=770)
@@ -143,16 +143,27 @@ def hook_overlay(cv, t):
     cv.save(); s1 = 0.8 + 0.2 * back(k1); cv.translate(W / 2, 228); cv.scale(s1, s1); text(cv, "¡OJO ACÁ,", 0, 0, TT_XB, 64, INK, fo * k1, "c"); cv.restore()
     cv.save(); s2 = 0.8 + 0.2 * back(k2); cv.translate(W / 2, 292); cv.scale(s2, s2); text(cv, "DESARROLLADORES!", 0, 0, TT_XB, 56, GOLD, fo * k2, "c"); cv.restore()
 
+NEIGH = [(-130, -330), (-130, -170), (-130, 40), (-130, 260), (130, -300), (130, -60), (130, 200), (130, 340),
+         (-300, -130), (-60, -130), (240, -130), (-250, 130), (40, 130), (300, 130), (-330, 330), (330, -330)]
 def s_essence(cv, t, u, a):
     c = CAM()
     draw_zone(cv, c, t, a, trace=1.0, fill=ease_io(prog(t, T_CADA, 1.0)))
-    # magnifier reading the zone
-    k = ease(prog(t, T_ESEN - 0.1, 0.5))
+    # magnifier reading the zone's identity
+    k = ease(prog(t, T_ESEN - 0.1, 0.5)) * (1 - ease(prog(t, T_VEC - 0.2, 0.4)))
     if k > 0:
         ang = (t - T_ESEN) * 1.4; mx, my = W / 2 + 190 * math.cos(ang), 760 + 110 * math.sin(ang)
-        cv.drawCircle(mx, my, 92 * k, P(GOLD, 0.12 * a)); cv.drawCircle(mx, my, 92 * k, P(GOLD, a, stroke=7))
-        cv.drawLine(mx + 66 * k, my + 66 * k, mx + 120 * k, my + 120 * k, P(GOLD, a, stroke=14))
-    chip(cv, "HABLA SU MISMO IDIOMA", 360, ease(prog(t, T_IDI - 0.2, 0.4)) * a)
+        cv.drawCircle(mx, my, 92 * k, P(GOLD, 0.12 * a * k)); cv.drawCircle(mx, my, 92 * k, P(GOLD, a * k, stroke=7))
+        cv.drawLine(mx + 66 * k, my + 66 * k, mx + 120 * k, my + 120 * k, P(GOLD, a * k, stroke=14))
+    # the neighbours appear on every street: they define the identity
+    for n, (x, y) in enumerate(NEIGH):
+        kk = ease(prog(t, T_VEC - 0.15 + n * 0.06, 0.35))
+        if kk <= 0: continue
+        px, py = c(x, y)
+        pulse = (t * 1.2 + n * 0.13) % 1.0
+        cv.drawOval(skia.Rect.MakeXYWH(px - 30 * pulse - 10, py - 12 * pulse - 4, 60 * pulse + 20, 24 * pulse + 8), P(GOLD, a * kk * (1 - pulse), stroke=3))
+        figure(cv, px, py, 0.95 * back(kk) if kk < 1 else 0.95, GOLD if n % 3 == 0 else NAVY, a * kk, kind=n % 4)
+    chip(cv, "IDENTIDAD DE ZONA", 360, ease(prog(t, T_ESEN + 0.2, 0.4)) * (1 - ease(prog(t, T_VEC - 0.1, 0.3))) * a)
+    chip(cv, "LA DEFINEN SUS VECINOS", 360, ease(prog(t, T_VEC, 0.4)) * a)
 
 def mode_scene(mode, t0, label, ic):
     def f(cv, t, u, a):
@@ -211,23 +222,58 @@ def s_people(cv, t, u, a):
         cv.drawOval(skia.Rect.MakeXYWH(cx - 175, cy - 140, 350, 230), P(GOLD, a * seg, stroke=5))
         chip(cv, "TU SEGMENTO", 360, seg * a)
 
+def ic_moon(cv, x, y, a, c_):
+    cv.drawCircle(x, y, 30, P(c_, a)); cv.drawCircle(x + 14, y - 10, 26, P(WHITE, a))
+def ic_people(cv, x, y, a, c_):
+    for dx in (-18, 18):
+        cv.drawCircle(x + dx, y - 16, 10, P(c_, a)); rrect(cv, x + dx - 13, y - 4, 26, 30, 10, P(c_, a))
 def s_risk(cv, t, u, a):
-    c = Cam(0.95, 0, 0, cy=860)
-    tk = ease_io(prog(t, T_Y2, 0.8)); fk = ease_io(prog(t, T_Y2 + 0.6, 0.8))
+    """the project at the centre, the zone's essence orbiting it, a target hit, risk going down"""
+    c = Cam(0.92, 0, 0, cy=880)
+    tk = ease_io(prog(t, T_Y2, 0.7)); fk = ease_io(prog(t, T_Y2 + 0.5, 0.7))
+    # ground target around the project (appears on "acertarle")
+    hk = ease(prog(t, T_ACER - 0.2, 0.5))
+    if hk > 0:
+        ccx, ccy = c(0, 0)
+        for r, colr in ((330, INK), (250, GOLD), (170, INK)):
+            R = r * c.S * ease(hk)
+            ov = skia.Rect.MakeLTRB(ccx - R * 1.2247, ccy - R * 0.7071, ccx + R * 1.2247, ccy + R * 0.7071)
+            cv.drawOval(ov, P(colr, 0.05 * a * hk)); cv.drawOval(ov, P(colr, 0.8 * a * hk, stroke=4))
     bs = [dict(b) for b in PROJECT]
     for b in bs: shadow(cv, c, b, a * fk)
     plot(cv, c, -100, -100, 200, 200, a, tk)
-    for b in sorted(bs, key=depth): box(cv, c, b, a, tk, fk, gold_edge=0.5 * fk)
-    # segment figures arriving
-    for n in range(3):
-        k = ease(prog(t, T_Y2 + 1.0 + n * 0.2, 0.4))
-        px, py = c(120 + n * 30, 150)
-        figure(cv, px + 40, py + 20, 0.8, GOLD, a * k)
+    for b in sorted(bs, key=depth): box(cv, c, b, a, tk, fk, gold_edge=0.5 * fk + 0.5 * hk)
+    # essence orbiting the project ("gira en torno")
+    ok = ease(prog(t, T_GIRA - 0.2, 0.6))
+    if ok > 0:
+        ccx, ccy = c(0, 0, 120); R = 300 * c.S
+        op = P(GOLD, 0.6 * a * ok, stroke=3); op.setPathEffect(skia.DashPathEffect.Make([14, 10], -t * 30))
+        cv.drawOval(skia.Rect.MakeLTRB(ccx - R * 1.2247, ccy - R * 0.7071, ccx + R * 1.2247, ccy + R * 0.7071), op)
+        for n, ic in enumerate((ic_leaf, ic_run, ic_moon, ic_people)):
+            ang = (t - T_GIRA) * 0.9 + n * math.pi / 2
+            bx, by = ccx + R * 1.2247 * math.cos(ang), ccy + R * 0.7071 * math.sin(ang)
+            kk = clamp(ok * 3 - n * 0.4)
+            cv.drawCircle(bx, by, 40 * kk, P(WHITE, a * kk)); cv.drawCircle(bx, by, 40 * kk, P(GOLD, a * kk, stroke=5))
+            cv.save(); cv.translate(bx, by); cv.scale(0.62 * kk, 0.62 * kk); ic(cv, 0, 0, a * kk, INK); cv.restore()
+    # arrow hitting the bullseye on "acertarle"
+    ak = ease_io(prog(t, T_ACER - 0.1, 0.45))
+    if ak > 0:
+        tx, ty = c(0, 0, 230)
+        sx, sy = 150, 420
+        ex, ey = lerp(sx, tx, ak), lerp(sy, ty, ak); dx, dy = tx - sx, ty - sy; L = math.hypot(dx, dy); ux, uy = dx / L, dy / L
+        cv.drawLine(ex - ux * 150, ey - uy * 150, ex, ey, P(INK, a, stroke=7))
+        cv.drawPath(K.path([(ex + ux * 22, ey + uy * 22), (ex - uy * 14, ey + ux * 14), (ex + uy * 14, ey - ux * 14)]), P(INK, a))
+        cv.drawPath(K.path([(ex - ux * 150, ey - uy * 150), (ex - ux * 120 - uy * 16, ey - uy * 120 + ux * 16), (ex - ux * 112, ey - uy * 112)]), P(GOLD, a))
+        if ak >= 1:
+            fl = prog(t, T_ACER + 0.35, 0.5)
+            cv.drawCircle(tx, ty, 20 + 90 * fl, P(GOLD, a * (1 - fl), stroke=6))
     # risk bar (illustrative)
-    rk = ease_io(prog(t, T_REDU - 0.1, 1.2))
-    text(cv, "RIESGO", 140, 470, I_XB, 24, INK, a, track=0.1)
-    rrect(cv, 140, 488, 800, 30, 15, P(LIGHT_C, a)); rrect(cv, 140, 488, 800 * lerp(0.85, 0.25, rk), 30, 15, P(mixc(RED, GREEN, rk), a))
-    text(cv, "Ilustrativo", 940, 550, I_M, 20, GREY, a * rk, "r")
+    rk = ease_io(prog(t, T_REDU - 0.1, 1.0)); bk = ease(prog(t, T_REDU - 0.3, 0.3)) * a
+    if bk > 0:
+        text(cv, "RIESGO", 140, 400, I_XB, 24, INK, bk, track=0.1)
+        rrect(cv, 140, 416, 800, 30, 15, P(LIGHT_C, bk)); rrect(cv, 140, 416, 800 * lerp(0.85, 0.25, rk), 30, 15, P(mixc(RED, GREEN, rk), bk))
+        text(cv, "Ilustrativo", 940, 478, I_M, 20, GREY, bk * rk, "r")
+    chip(cv, "ES MÁS FÁCIL ACERTARLE", 360, ease(prog(t, T_ACER + 0.3, 0.4)) * (1 - ease(prog(t, T_REDU - 0.4, 0.3))) * a)
 
 def s_layers(cv, t, u, a):
     """exploded site-analysis axonometric: base + layers that lift"""
@@ -286,7 +332,7 @@ def frame(t):
     return s
 
 def main():
-    if "--times" in args: print({k: round(v, 2) for k, v in dict(CADA=T_CADA, VERDES=T_VERDES, DEP=T_DEP, DN=T_DN, ANTES=T_ANTES, Y2=T_Y2, COMO=T_COMO, BUILD=T_BUILD, DUR=DUR).items()}); return
+    if "--times" in args: print({k: round(v, 2) for k, v in dict(CADA=T_CADA, VERDES=T_VERDES, DEP=T_DEP, DN=T_DN, ANTES=T_ANTES, Y2=T_Y2, GIRA=T_GIRA, ACER=T_ACER, REDU=T_REDU, COMO=T_COMO, BUILD=T_BUILD, DUR=DUR).items()}); return
     if "--preview" in args:
         for t in [float(x) for x in args[args.index("--preview") + 1].split(",")]:
             frame(t).makeImageSnapshot().save(f"/home/user/work/r12/prev/f_{t:05.2f}.png", skia.kPNG)
