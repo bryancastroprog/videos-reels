@@ -22,6 +22,8 @@
 - Cierre firma: guiño + sonido EXPORTADOS/Sonido_firma/A_ding.mp3 a volumen 0.4471.
 - Logo solo al final. Personaje 2D original (no rediseñar).
 - 9:16, 1080×1920, 30 fps, H.264/AAC. Voz a −14 LUFS, limpia, pausas comprimidas.
+- Edición de voz (la hace Claude, sin preguntar): pausas entre frases ≈0.3 s; detectar pausas con ruido de fondo
+  (no solo silencio absoluto) y vocales estiradas o muletillas ("haaace", "eeeh") y recortarlas.
 - Si se pide quitar algo del cuadro: reencuadrar, no eliminar la toma.
 - Entregables en EXPORTADOS/<Reel_NN_Nombre>/ (rama reel-concepto-eficiencia).
 
