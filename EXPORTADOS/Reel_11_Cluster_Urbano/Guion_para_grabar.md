@@ -10,3 +10,11 @@ Como arquitecto, te recomiendo: antes de diseñar tu edificio, entiende la zona 
 Build and Create Studio.
 
 Grabar de noche, cuarto con cortinas, celular a 20 cm, modo avión. Empezar a hablar 2 s después de grabar.
+
+## Descripción Instagram
+¡Ojo acá, desarrolladores! 👀
+El próximo gran proyecto no va a ser un edificio. Va a ser una zona.
+Un cluster urbano concentra vivienda, trabajo, comercio y servicios, conectados a pie. El proyecto que piensa en la zona diseña plantas bajas activas, usos mixtos y conexión con la calle.
+Desde la arquitectura, te ayudamos a entender la zona antes de diseñar tu edificio.
+📩 Escríbenos por DM · 🌐 www.bcarqstudio.com
+#desarrolloinmobiliario #urbanismo #clusterurbano #usosmixtos #arquitectura #desarrolladoresinmobiliarios
